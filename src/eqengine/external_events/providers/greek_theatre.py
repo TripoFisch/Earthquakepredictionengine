@@ -167,7 +167,7 @@ class GreekTheatreProvider(ExternalEventProvider):
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (compatible; EarthquakePredictionEngine/0.2; "
-                "+https://github.com/gavinfischer-keenan/Earthquakepredictionengine)"
+                "+https://github.com/TripoFisch/Earthquakepredictionengine)"
             )
         }
         resp = await client.get(self.events_url, headers=headers)

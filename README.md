@@ -135,7 +135,7 @@ The engine targets the **Raspberry Shake RS4D** (`100 Hz` across 4 channels) and
 ### Linux, Raspberry Pi & macOS (1-Click Installer)
 
 ```bash
-git clone https://github.com/gavinfischer-keenan/Earthquakepredictionengine.git
+git clone https://github.com/TripoFisch/Earthquakepredictionengine.git
 cd Earthquakepredictionengine
 chmod +x install.sh
 ./install.sh
@@ -157,7 +157,7 @@ chmod +x install.sh
 ### Setup Virtual Environment & Extras
 
 ```bash
-git clone https://github.com/gavinfischer-keenan/Earthquakepredictionengine.git
+git clone https://github.com/TripoFisch/Earthquakepredictionengine.git
 cd Earthquakepredictionengine
 
 python3 -m venv .venv

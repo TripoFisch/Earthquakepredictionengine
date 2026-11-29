@@ -1,6 +1,6 @@
 [Unit]
 Description=Earthquake Prediction Engine
-Documentation=https://github.com/gavinfischer-keenan/EarthquakePredictionEngine
+Documentation=https://github.com/TripoFisch/Earthquakepredictionengine
 After=network-online.target
 Wants=network-online.target
 
