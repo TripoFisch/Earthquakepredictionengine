@@ -39,7 +39,7 @@ function drawReplayWaveform(payload) {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#070b14';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const padL = 46;
@@ -50,7 +50,7 @@ function drawReplayWaveform(payload) {
   const plotH = h - padT - padB;
   const midY = padT + plotH / 2;
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.14)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(padL, midY);
@@ -61,7 +61,7 @@ function drawReplayWaveform(payload) {
   const times = Array.isArray(payload?.times) ? payload.times : [];
 
   if (samples.length < 2 || times.length !== samples.length) {
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#B4BEC4';
     ctx.font = '12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(
@@ -86,7 +86,7 @@ function drawReplayWaveform(payload) {
   const yScale = (plotH * 0.44) / maxAbs;
 
   // Draw waveform
-  ctx.strokeStyle = '#00ff88';
+  ctx.strokeStyle = '#72B273';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   for (let i = 0; i < samples.length; i++) {
@@ -99,9 +99,9 @@ function drawReplayWaveform(payload) {
 
   // Draw theoretical arrival cursors if present
   const cursors = [
-    { key: 'p_arrival', label: 'P-Wave', color: '#38bdf8' },
-    { key: 's_arrival', label: 'S-Wave', color: '#f59e0b' },
-    { key: 'surf_arrival', label: 'Surface', color: '#ef4444' },
+    { key: 'p_arrival', label: 'P-Wave', color: '#84BEC4' },
+    { key: 's_arrival', label: 'S-Wave', color: '#FA742A' },
+    { key: 'surf_arrival', label: 'Surface', color: '#D4501E' },
   ];
   ctx.font = 'bold 10px JetBrains Mono, monospace';
   cursors.forEach(({ key, label, color }) => {
@@ -122,10 +122,10 @@ function drawReplayWaveform(payload) {
   });
 
   // Axes
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
   ctx.strokeRect(padL, padT, plotW, plotH);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.font = '9.5px JetBrains Mono, monospace';
   ctx.textAlign = 'right';
   ctx.fillText(`±${Math.round(maxAbs)}`, padL - 5, padT + 10);

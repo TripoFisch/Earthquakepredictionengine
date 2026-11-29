@@ -42,8 +42,8 @@ export function renderStaLta() {
       ctx.resetTransform();
       ctx.scale(dpr, dpr);
 
-      // Deep Obsidian background
-      ctx.fillStyle = '#060913';
+      // Obsidian Chassis background
+      ctx.fillStyle = '#10171A';
       ctx.fillRect(0, 0, w, h);
 
       const padL = 48;
@@ -65,12 +65,12 @@ export function renderStaLta() {
       // Normal Zone (0 to 2.0x)
       const y2 = toY(2.0);
       const y0 = toY(0.0);
-      ctx.fillStyle = 'rgba(0, 255, 136, 0.04)';
+      ctx.fillStyle = 'rgba(86, 158, 86, 0.08)';
       ctx.fillRect(padL, y2, pW, y0 - y2);
 
       // Trigger Alert Zone (> 6.5x)
       const y65 = toY(6.5);
-      ctx.fillStyle = 'rgba(239, 68, 68, 0.06)';
+      ctx.fillStyle = 'rgba(212, 80, 30, 0.10)';
       ctx.fillRect(padL, padT, pW, y65 - padT);
 
       // 1b. Horizontal Grid Lines & Ratio Thresholds
@@ -84,10 +84,10 @@ export function renderStaLta() {
           const isTriggerOff = (r === 2.0);
 
           ctx.strokeStyle = isTriggerOn
-            ? 'rgba(239, 68, 68, 0.5)'
+            ? 'rgba(250, 116, 42, 0.65)'
             : isTriggerOff
-              ? 'rgba(245, 158, 11, 0.4)'
-              : 'rgba(255, 255, 255, 0.07)';
+              ? 'rgba(132, 190, 196, 0.45)'
+              : 'rgba(180, 190, 196, 0.10)';
           ctx.lineWidth = isTriggerOn ? 1.5 : 1;
           ctx.setLineDash(isTriggerOn || isTriggerOff ? [4, 4] : []);
           ctx.beginPath();
@@ -95,7 +95,7 @@ export function renderStaLta() {
           ctx.lineTo(padL + pW, y);
           ctx.stroke();
 
-          ctx.fillStyle = isTriggerOn ? '#ef4444' : isTriggerOff ? '#f59e0b' : '#64748b';
+          ctx.fillStyle = isTriggerOn ? '#FA742A' : isTriggerOff ? '#84BEC4' : '#8E99A0';
           ctx.fillText(`${r.toFixed(1)}x`, padL - 6, y + 3);
         }
       });
@@ -104,19 +104,19 @@ export function renderStaLta() {
       // Threshold Text Annotations
       ctx.textAlign = 'left';
       ctx.font = '700 8.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = '#FA742A';
       ctx.fillText('🔴 TRIGGER ON (6.5x)', padL + 8, toY(6.5) - 4);
-      ctx.fillStyle = '#f59e0b';
+      ctx.fillStyle = '#84BEC4';
       ctx.fillText('🟡 TRIGGER OFF (2.0x)', padL + 8, toY(2.0) - 4);
-      ctx.fillStyle = '#00ff88';
+      ctx.fillStyle = '#97C798';
       ctx.fillText('🟢 AMBIENT BASELINE (1.0x)', padL + 8, toY(1.0) - 4);
 
       // 1c. Plot STA/LTA Ratio History Line
       const pts = state.staLtaHistory;
       if (pts.length > 1) {
-        ctx.strokeStyle = '#00ff88';
+        ctx.strokeStyle = '#72B273';
         ctx.lineWidth = 2.0;
-        ctx.shadowColor = '#00ff88';
+        ctx.shadowColor = '#72B273';
         ctx.shadowBlur = 4;
         ctx.beginPath();
 
@@ -133,7 +133,7 @@ export function renderStaLta() {
       // 1d. X-Axis Time Ticks
       ctx.font = '8.5px JetBrains Mono, monospace';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#8E99A0';
       const xLabels = w < 420
         ? [
             { ratio: 0.0, label: '-5m' },
@@ -149,7 +149,7 @@ export function renderStaLta() {
           ];
       xLabels.forEach((xl) => {
         const x = padL + xl.ratio * pW;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
         ctx.beginPath();
         ctx.moveTo(x, padT + pH);
         ctx.lineTo(x, padT + pH + 4);
@@ -158,7 +158,7 @@ export function renderStaLta() {
       });
 
       // Border & Y-Axis Title
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
       ctx.lineWidth = 1;
       ctx.strokeRect(padL, padT, pW, pH);
 
@@ -173,7 +173,7 @@ export function renderStaLta() {
       const staBadge = document.getElementById('staBadge') || document.querySelector('.threshold-badge');
       if (staBadge) {
         staBadge.innerHTML = `STA/LTA: <b>${curRatio.toFixed(2)}x</b> · ${curStatusText}`;
-        staBadge.style.color = curRatio >= 6.5 ? '#ef4444' : curRatio >= 2.0 ? '#f59e0b' : '#00ff88';
+        staBadge.style.color = curRatio >= 6.5 ? '#A63108' : curRatio >= 2.0 ? '#D4501E' : '#244D26';
       }
     }
   }
@@ -197,8 +197,8 @@ export function renderStaLta() {
       ctx.resetTransform();
       ctx.scale(dpr, dpr);
 
-      // Deep Obsidian background
-      ctx.fillStyle = '#060913';
+      // Obsidian Chassis background
+      ctx.fillStyle = '#10171A';
       ctx.fillRect(0, 0, w, h);
 
       const padL = 55; // Space for count labels
@@ -244,7 +244,7 @@ export function renderStaLta() {
       // 2b. Shaded Baseline Normal Corridor
       const yNormalTop = toRsamY(baselineNoise * 2.0);
       const yBottom = toRsamY(0);
-      ctx.fillStyle = 'rgba(0, 210, 255, 0.05)';
+      ctx.fillStyle = 'rgba(132, 190, 196, 0.07)';
       ctx.fillRect(padL, yNormalTop, pW, yBottom - yNormalTop);
 
       // 2c. Reference Thresholds (1x Baseline, 2x Elevated, 5x Quake)
@@ -260,21 +260,21 @@ export function renderStaLta() {
       gridSteps.forEach((v) => {
         if (v <= maxRsamY) {
           const y = toRsamY(v);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+          ctx.strokeStyle = 'rgba(180, 190, 196, 0.10)';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(padL, y);
           ctx.lineTo(padL + pW, y);
           ctx.stroke();
 
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = '#8E99A0';
           ctx.fillText(`${v}`, padL - 6, y + 3);
         }
       });
 
       // Draw Ambient Baseline Line (1.0x)
       const yBase = toRsamY(normThreshold);
-      ctx.strokeStyle = 'rgba(0, 255, 136, 0.4)';
+      ctx.strokeStyle = 'rgba(114, 178, 115, 0.45)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -284,7 +284,7 @@ export function renderStaLta() {
 
       // Draw Elevated Line (2.0x)
       const yElev = toRsamY(elevatedThreshold);
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.strokeStyle = 'rgba(250, 116, 42, 0.5)';
       ctx.beginPath();
       ctx.moveTo(padL, yElev);
       ctx.lineTo(padL + pW, yElev);
@@ -295,25 +295,25 @@ export function renderStaLta() {
       // Reference Labels
       ctx.textAlign = 'left';
       ctx.font = '700 8.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#00ff88';
+      ctx.fillStyle = '#97C798';
       ctx.fillText(`🟢 BASELINE (${Math.round(normThreshold)} counts)`, padL + 8, yBase - 4);
-      ctx.fillStyle = '#f59e0b';
+      ctx.fillStyle = '#FA742A';
       ctx.fillText(`🟡 ELEVATED 2x (${Math.round(elevatedThreshold)} counts)`, padL + 8, yElev - 4);
 
       if (quakeThreshold <= maxRsamY) {
         const yQuake = toRsamY(quakeThreshold);
-        ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+        ctx.strokeStyle = 'rgba(212, 80, 30, 0.55)';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(padL, yQuake);
         ctx.lineTo(padL + pW, yQuake);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#ef4444';
+        ctx.fillStyle = '#D4501E';
         ctx.fillText(`🔴 QUAKE 5x (${Math.round(quakeThreshold)} counts)`, padL + 8, yQuake - 4);
       }
 
-      // 2d. Draw RSAM Minute Bars with Proper Scientific Color Gradient
+      // 2d. Draw RSAM Minute Bars with Electric Eel Color Scale
       const nBars = Math.max(rsamValues.length, 60);
       const barW = Math.max(2, (pW / 60) - 2);
 
@@ -329,13 +329,13 @@ export function renderStaLta() {
 
           // Color scale based on multiplier of your home's ambient baseline
           const multiplier = item.rms / baselineNoise;
-          let barColor = '#00d2ff'; // Soft Cyan (Normal Ambient)
+          let barColor = '#84BEC4'; // Tertiary Teal (Quiet Ambient)
           if (multiplier >= 5.0) {
-            barColor = '#ef4444'; // Red (Seismic Tremor / Quake)
+            barColor = '#D4501E'; // Cadmium Core (Seismic Tremor / Quake)
           } else if (multiplier >= 2.0) {
-            barColor = '#f59e0b'; // Amber (Elevated Traffic / Steps)
+            barColor = '#FA742A'; // Cadmium Light (Elevated Traffic / Steps)
           } else if (multiplier >= 1.2) {
-            barColor = '#00ff88'; // Green (Gentle Ambient)
+            barColor = '#72B273'; // Calibration Beam (Normal Ambient)
           }
 
           ctx.fillStyle = barColor;
@@ -348,7 +348,7 @@ export function renderStaLta() {
       // 2e. X-Axis Time Ticks (-60m to Now)
       ctx.font = '8.5px JetBrains Mono, monospace';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#8E99A0';
       const timeMarks = w < 420
         ? [
             { ratio: 0.0, label: '-60m' },
@@ -364,7 +364,7 @@ export function renderStaLta() {
           ];
       timeMarks.forEach((tm) => {
         const x = padL + tm.ratio * pW;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
         ctx.beginPath();
         ctx.moveTo(x, padT + pH);
         ctx.lineTo(x, padT + pH + 4);
@@ -373,7 +373,7 @@ export function renderStaLta() {
       });
 
       // Border & Y-Axis Scale Unit
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
       ctx.lineWidth = 1;
       ctx.strokeRect(padL, padT, pW, pH);
 
@@ -388,16 +388,16 @@ export function renderStaLta() {
       const rsamBadge = document.getElementById('rsamValue');
       if (rsamBadge) {
         rsamBadge.innerHTML = `RSAM: <b>${Math.round(curRsamRms)} counts RMS</b> · ${rsamStatusText}`;
-        rsamBadge.style.color = curMultiplier >= 5.0 ? '#ef4444' : curMultiplier >= 2.0 ? '#f59e0b' : '#00d2ff';
+        rsamBadge.style.color = curMultiplier >= 5.0 ? '#A63108' : curMultiplier >= 2.0 ? '#D4501E' : '#244D26';
       }
 
       // 2g. Top Legend Swatches (Right-to-left measured layout — never overlaps on narrow screens)
       ctx.font = '8px JetBrains Mono, monospace';
       ctx.textAlign = 'left';
       const swatches = [
-        { color: '#f59e0b', text: '■ Elevated (2x+)' },
-        { color: '#00ff88', text: '■ Normal (1.2-2x)' },
-        { color: '#00d2ff', text: '■ Quiet (<1.2x)' },
+        { color: '#FA742A', text: '■ Elevated (2x+)' },
+        { color: '#72B273', text: '■ Normal (1.2-2x)' },
+        { color: '#84BEC4', text: '■ Quiet (<1.2x)' },
       ];
       let swatchX = padL + pW - 4;
       for (let i = 0; i < swatches.length; i++) {

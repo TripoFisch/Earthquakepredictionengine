@@ -11,10 +11,10 @@ export const MAX_SAMPLES = SAMPLING_RATE * MAX_BUFFER_SECONDS; // 30,000 samples
 export const CHANNELS = ['EHZ', 'ENZ', 'ENN', 'ENE'];
 
 export const CH_COLORS = {
-  EHZ: '#00ff88',
-  ENZ: '#00d2ff',
-  ENN: '#ffaa00',
-  ENE: '#d080ff',
+  EHZ: '#72B273',
+  ENZ: '#84BEC4',
+  ENN: '#FA742A',
+  ENE: '#DCEBDD',
 };
 
 export const state = {

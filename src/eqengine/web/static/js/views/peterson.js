@@ -105,7 +105,7 @@ export function renderPetersonCurve() {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#060913';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const compact = w < 560;
@@ -135,7 +135,7 @@ export function renderPetersonCurve() {
   };
 
   // 1. Plot Area Background
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+  ctx.fillStyle = 'rgba(53, 64, 71, 0.35)';
   ctx.fillRect(padLeft, padTop, plotW, plotH);
 
   // USGS Normal Healthy Corridor (Between NHNM and NLNM)
@@ -151,26 +151,26 @@ export function renderPetersonCurve() {
     ctx.lineTo(toX(pt.f), toY(pt.db));
   }
   ctx.closePath();
-  ctx.fillStyle = 'rgba(34, 197, 94, 0.05)';
+  ctx.fillStyle = 'rgba(86, 158, 86, 0.08)';
   ctx.fill();
 
   // 2. Three Interpretation Bands
   const oceanX1 = toX(0.1);
   const oceanX2 = toX(0.5);
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+  ctx.fillStyle = 'rgba(132, 190, 196, 0.07)';
   ctx.fillRect(oceanX1, padTop, oceanX2 - oceanX1, plotH);
 
   const eqX1 = toX(0.5);
   const eqX2 = toX(10.0);
-  ctx.fillStyle = 'rgba(245, 158, 11, 0.04)';
+  ctx.fillStyle = 'rgba(250, 116, 42, 0.05)';
   ctx.fillRect(eqX1, padTop, eqX2 - eqX1, plotH);
 
   const urbanX1 = toX(10.0);
   const urbanX2 = toX(50.0);
-  ctx.fillStyle = 'rgba(168, 85, 247, 0.05)';
+  ctx.fillStyle = 'rgba(151, 199, 152, 0.05)';
   ctx.fillRect(urbanX1, padTop, urbanX2 - urbanX1, plotH);
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.16)';
   ctx.lineWidth = 1;
   ctx.setLineDash([3, 3]);
   [oceanX2, eqX2].forEach((x) => {
@@ -183,15 +183,15 @@ export function renderPetersonCurve() {
 
   ctx.font = compact ? '7.5px JetBrains Mono, monospace' : '8.5px JetBrains Mono, monospace';
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#84BEC4';
   ctx.fillText(compact ? '🌊 OCEAN' : '🌊 PACIFIC OCEAN MICROSEISM', (oceanX1 + oceanX2) / 2, padTop + 14);
   if (!compact) ctx.fillText('(3–10s Coastal Surf Swell)', (oceanX1 + oceanX2) / 2, padTop + 24);
 
-  ctx.fillStyle = '#f59e0b';
+  ctx.fillStyle = '#FA742A';
   ctx.fillText(compact ? '⚡ QUAKES' : '⚡ LOCAL EARTHQUAKES & CRUST', (eqX1 + eqX2) / 2, padTop + 14);
   if (!compact) ctx.fillText('(P & S Wave Fault Energy)', (eqX1 + eqX2) / 2, padTop + 24);
 
-  ctx.fillStyle = '#c084fc';
+  ctx.fillStyle = '#97C798';
   ctx.fillText(compact ? '🏙️ URBAN' : '🏙️ URBAN CULTURAL NOISE', (urbanX1 + urbanX2) / 2, padTop + 14);
   if (!compact) ctx.fillText('(Traffic, Trucks, Footsteps)', (urbanX1 + urbanX2) / 2, padTop + 24);
 
@@ -200,14 +200,14 @@ export function renderPetersonCurve() {
 
   [-80, -100, -120, -140, -160].forEach((db) => {
     const y = toY(db);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.10)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(padLeft, y);
     ctx.lineTo(padLeft + plotW, y);
     ctx.stroke();
 
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8E99A0';
     ctx.textAlign = 'right';
     ctx.fillText(`${db} dB`, padLeft - 6, y + 3);
   });
@@ -234,28 +234,28 @@ export function renderPetersonCurve() {
 
   freqTicks.forEach((t) => {
     const x = toX(t.f);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.09)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(x, padTop);
     ctx.lineTo(x, padTop + plotH);
     ctx.stroke();
 
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8E99A0';
     ctx.textAlign = 'center';
     ctx.fillText(t.label, x, padTop + plotH + 15);
   });
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.textAlign = 'center';
   ctx.fillText('Frequency (Hz) — Log Scale', padLeft + plotW / 2, padTop + plotH + 31);
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
   ctx.lineWidth = 1;
   ctx.strokeRect(padLeft, padTop, plotW, plotH);
 
   // 4. NHNM & NLNM Benchmarks
-  ctx.strokeStyle = '#ef4444';
+  ctx.strokeStyle = '#FA742A';
   ctx.lineWidth = 2.0;
   ctx.setLineDash([6, 4]);
   ctx.beginPath();
@@ -269,11 +269,11 @@ export function renderPetersonCurve() {
   ctx.setLineDash([]);
 
   ctx.font = '9px JetBrains Mono, monospace';
-  ctx.fillStyle = '#ef4444';
+  ctx.fillStyle = '#FA742A';
   ctx.textAlign = 'left';
   ctx.fillText(compact ? '🔴 NHNM' : '🔴 USGS NHNM (High Noise Ceiling)', padLeft + 10, toY(-84) - 4);
 
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = '#84BEC4';
   ctx.lineWidth = 2.0;
   ctx.setLineDash([6, 4]);
   ctx.beginPath();
@@ -286,7 +286,7 @@ export function renderPetersonCurve() {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#84BEC4';
   ctx.textAlign = 'left';
   ctx.fillText(compact ? '🔵 NLNM' : '🔵 USGS NLNM (Global Quiet Baseline)', padLeft + 10, toY(-162) + 14);
 
@@ -355,9 +355,9 @@ export function renderPetersonCurve() {
 
   // 6. Plot Live Station PSD Curve & Compute Exact Excess Over NHNM
   ctx.save();
-  ctx.strokeStyle = '#00ff88';
+  ctx.strokeStyle = '#72B273';
   ctx.lineWidth = 2.4;
-  ctx.shadowColor = '#00ff88';
+  ctx.shadowColor = '#97C798';
   ctx.shadowBlur = 6;
   ctx.beginPath();
 
@@ -380,24 +380,24 @@ export function renderPetersonCurve() {
   let statusText = compact
     ? '🟢 WITHIN PETERSON BOUNDS'
     : '🟢 WITHIN PETERSON BOUNDS (Healthy Station Baseline)';
-  let statusBg = 'rgba(34, 197, 94, 0.18)';
-  let statusColor = '#22c55e';
-  let statusBorder = 'rgba(34, 197, 94, 0.4)';
+  let statusBg = 'rgba(86, 158, 86, 0.22)';
+  let statusColor = '#97C798';
+  let statusBorder = 'rgba(114, 178, 115, 0.5)';
 
   if (maxExcessOverNhnm > 12.0) {
     statusText = compact
       ? `⚡ +${maxExcessOverNhnm.toFixed(1)} dB > NHNM`
       : `⚡ ANOMALOUS (+${maxExcessOverNhnm.toFixed(1)} dB above NHNM — Active Shaking!)`;
-    statusBg = 'rgba(239, 68, 68, 0.22)';
-    statusColor = '#ef4444';
-    statusBorder = 'rgba(239, 68, 68, 0.5)';
+    statusBg = 'rgba(166, 49, 8, 0.35)';
+    statusColor = '#FA742A';
+    statusBorder = '#D4501E';
   } else if (maxExcessOverNhnm > 0) {
     statusText = compact
       ? `🟡 +${maxExcessOverNhnm.toFixed(1)} dB > NHNM`
       : `🟡 ELEVATED (+${maxExcessOverNhnm.toFixed(1)} dB above NHNM — Local Activity)`;
-    statusBg = 'rgba(245, 158, 11, 0.2)';
-    statusColor = '#f59e0b';
-    statusBorder = 'rgba(245, 158, 11, 0.4)';
+    statusBg = 'rgba(250, 116, 42, 0.2)';
+    statusColor = '#FA742A';
+    statusBorder = 'rgba(250, 116, 42, 0.5)';
   }
 
   ctx.font = compact ? '9px JetBrains Mono, monospace' : '10px JetBrains Mono, monospace';
@@ -418,7 +418,7 @@ export function renderPetersonCurve() {
   ctx.fillText(statusText, badgeX + 8, badgeY + 14, badgeW - 14);
 
   ctx.font = '10px JetBrains Mono, monospace';
-  ctx.fillStyle = '#00ff88';
+  ctx.fillStyle = '#97C798';
   ctx.fillText(compact ? '🟢 Real-Time PSD' : '🟢 AM.R1A3D Real-Time Spectrum (Dual Welch PSD)', padLeft, compact ? 42 : 22);
 
   // 8. Interactive Hover Crosshair & Frequency Readout
@@ -450,7 +450,7 @@ export function renderPetersonCurve() {
     const ptX = toX(closestPt.f);
     const ptY = toY(closestPt.db);
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+    ctx.strokeStyle = 'rgba(132, 190, 196, 0.7)';
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -459,7 +459,7 @@ export function renderPetersonCurve() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#00ff88';
+    ctx.fillStyle = '#97C798';
     ctx.beginPath();
     ctx.arc(ptX, ptY, 4.5, 0, Math.PI * 2);
     ctx.fill();
@@ -477,8 +477,8 @@ export function renderPetersonCurve() {
     const boxX = ptX + 12 + boxW > padLeft + plotW ? Math.max(padLeft + 4, ptX - boxW - 12) : ptX + 12;
     const boxY = Math.max(padTop + 4, Math.min(padTop + plotH - boxH - 4, ptY - boxH / 2));
 
-    ctx.fillStyle = 'rgba(10, 15, 28, 0.94)';
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.fillStyle = 'rgba(16, 23, 26, 0.94)';
+    ctx.strokeStyle = 'rgba(132, 190, 196, 0.65)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(boxX, boxY, boxW, boxH, 5);
@@ -486,12 +486,12 @@ export function renderPetersonCurve() {
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#F2F6F8';
     ctx.fillText(line1, boxX + 10, boxY + 15);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#B4BEC4';
     ctx.font = '500 9.5px JetBrains Mono, monospace';
     ctx.fillText(line2, boxX + 10, boxY + 30);
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#84BEC4';
     ctx.font = '500 9.5px Inter, sans-serif';
     ctx.fillText(line3, boxX + 10, boxY + 45);
   }

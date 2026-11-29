@@ -109,8 +109,8 @@ export function renderHodogram() {
       ctx.resetTransform();
       ctx.scale(dpr, dpr);
 
-      // Deep obsidian background
-      ctx.fillStyle = '#060913';
+      // Obsidian Chassis background
+      ctx.fillStyle = '#10171A';
       ctx.fillRect(0, 0, w, h);
 
       const cx = w / 2;
@@ -118,7 +118,7 @@ export function renderHodogram() {
       const radius = Math.max(36, Math.min(cx - (w < 380 ? 52 : 70), cy - 34));
 
       // Distance rings
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = 'rgba(86, 158, 86, 0.16)';
       ctx.lineWidth = 1;
       [0.33, 0.66, 1.0].forEach((rPct) => {
         ctx.beginPath();
@@ -127,14 +127,14 @@ export function renderHodogram() {
       });
 
       // Crosshairs & Compass headings
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
       ctx.beginPath();
       ctx.moveTo(cx, cy - radius); ctx.lineTo(cx, cy + radius);
       ctx.moveTo(cx - radius, cy); ctx.lineTo(cx + radius, cy);
       ctx.stroke();
 
       ctx.font = '700 9.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#B4BEC4';
       ctx.textAlign = 'center';
       ctx.fillText('N (ENN)', cx, cy - radius - 6);
       ctx.fillText('S', cx, cy + radius + 14);
@@ -147,7 +147,7 @@ export function renderHodogram() {
       ctx.lineWidth = 1.8;
       for (let i = 1; i < nDemeaned.length; i++) {
         const alpha = 0.10 + (i / nDemeaned.length) * 0.90;
-        ctx.strokeStyle = `rgba(255, 170, 0, ${alpha.toFixed(2)})`;
+        ctx.strokeStyle = `rgba(250, 116, 42, ${alpha.toFixed(2)})`;
 
         const normE0 = Math.max(-1.0, Math.min(1.0, eDemeaned[i - 1] / scaleH));
         const normN0 = Math.max(-1.0, Math.min(1.0, nDemeaned[i - 1] / scaleH));
@@ -172,8 +172,8 @@ export function renderHodogram() {
       const headX = cx + lastNormE * radius;
       const headY = cy - lastNormN * radius;
 
-      ctx.fillStyle = '#ffaa00';
-      ctx.shadowColor = '#ffaa00';
+      ctx.fillStyle = '#FA742A';
+      ctx.shadowColor = '#FA742A';
       ctx.shadowBlur = 8;
       ctx.beginPath();
       ctx.arc(headX, headY, 4.5, 0, 2 * Math.PI);
@@ -181,7 +181,7 @@ export function renderHodogram() {
       ctx.shadowBlur = 0;
 
       // Current vector line from center
-      ctx.strokeStyle = 'rgba(255, 170, 0, 0.45)';
+      ctx.strokeStyle = 'rgba(250, 116, 42, 0.5)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -192,10 +192,10 @@ export function renderHodogram() {
       const azRad = Math.atan2(eDemeaned[lastIdx], nDemeaned[lastIdx]);
       let azDeg = (azRad * (180 / Math.PI) + 360) % 360;
       ctx.font = '9.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#ffaa00';
+      ctx.fillStyle = '#FA742A';
       ctx.textAlign = 'left';
       ctx.fillText(`Back-Azimuth: ${azDeg.toFixed(0)}°`, 10, 16);
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#B4BEC4';
       ctx.fillText(`Scale: ±${scaleH.toFixed(1)} counts`, 10, 28);
     }
   }
@@ -219,7 +219,7 @@ export function renderHodogram() {
       ctx.resetTransform();
       ctx.scale(dpr, dpr);
 
-      ctx.fillStyle = '#060913';
+      ctx.fillStyle = '#10171A';
       ctx.fillRect(0, 0, w, h);
 
       const cx = w / 2;
@@ -227,7 +227,7 @@ export function renderHodogram() {
       const radius = Math.max(36, Math.min(cx - (w < 380 ? 52 : 70), cy - 34));
 
       // Distance rings
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = 'rgba(86, 158, 86, 0.16)';
       ctx.lineWidth = 1;
       [0.33, 0.66, 1.0].forEach((rPct) => {
         ctx.beginPath();
@@ -236,14 +236,14 @@ export function renderHodogram() {
       });
 
       // Crosshairs
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
       ctx.beginPath();
       ctx.moveTo(cx, cy - radius); ctx.lineTo(cx, cy + radius);
       ctx.moveTo(cx - radius, cy); ctx.lineTo(cx + radius, cy);
       ctx.stroke();
 
       ctx.font = '700 9.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#B4BEC4';
       ctx.textAlign = 'center';
       ctx.fillText('+Z (Up / ENZ)', cx, cy - radius - 6);
       ctx.fillText('-Z (Down)', cx, cy + radius + 14);
@@ -256,7 +256,7 @@ export function renderHodogram() {
       ctx.lineWidth = 1.8;
       for (let i = 1; i < zDemeaned.length; i++) {
         const alpha = 0.10 + (i / zDemeaned.length) * 0.90;
-        ctx.strokeStyle = `rgba(0, 210, 255, ${alpha.toFixed(2)})`;
+        ctx.strokeStyle = `rgba(132, 190, 196, ${alpha.toFixed(2)})`;
 
         const hMag0 = Math.sqrt(nDemeaned[i - 1] ** 2 + eDemeaned[i - 1] ** 2);
         const hMag1 = Math.sqrt(nDemeaned[i] ** 2 + eDemeaned[i] ** 2);
@@ -285,8 +285,8 @@ export function renderHodogram() {
       const headX = cx + lastNormH * radius * 0.85;
       const headY = cy - lastNormZ * radius;
 
-      ctx.fillStyle = '#00d2ff';
-      ctx.shadowColor = '#00d2ff';
+      ctx.fillStyle = '#84BEC4';
+      ctx.shadowColor = '#84BEC4';
       ctx.shadowBlur = 8;
       ctx.beginPath();
       ctx.arc(headX, headY, 4.5, 0, 2 * Math.PI);
@@ -294,7 +294,7 @@ export function renderHodogram() {
       ctx.shadowBlur = 0;
 
       // Current vector line from center
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(132, 190, 196, 0.5)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -305,10 +305,10 @@ export function renderHodogram() {
       const incRad = Math.atan2(zDemeaned[lastIdx], Math.max(lastHMag, 0.05));
       const incDeg = incRad * (180 / Math.PI);
       ctx.font = '9.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#00d2ff';
+      ctx.fillStyle = '#84BEC4';
       ctx.textAlign = 'left';
       ctx.fillText(`Inclination Angle: ${incDeg.toFixed(0)}°`, 10, 16);
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#B4BEC4';
       ctx.fillText(`Scale: ±${scaleV.toFixed(1)} counts`, 10, 28);
     }
   }

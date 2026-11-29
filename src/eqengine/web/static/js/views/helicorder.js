@@ -114,25 +114,25 @@ export function renderHelicorder() {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  // Background
-  ctx.fillStyle = '#060913';
+  // Background (Obsidian Chassis)
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const scaleSelect = document.getElementById('heliScaleSelect');
   const scaleMult = scaleSelect ? (parseFloat(scaleSelect.value) || 5.0) : 5.0;
 
   const paletteSelect = document.getElementById('heliPaletteSelect');
-  const palette = paletteSelect ? paletteSelect.value : 'dataview';
+  const palette = paletteSelect ? paletteSelect.value : 'emerald';
 
-  let traceBaseColor = '#3b82f6'; // DataView Royal Blue
-  let traceHighlightColor = '#60a5fa';
+  let traceBaseColor = '#84BEC4'; // Tertiary Teal
+  let traceHighlightColor = '#DCEBDD';
 
   if (palette === 'emerald') {
-    traceBaseColor = '#00ff88';
-    traceHighlightColor = '#34d399';
+    traceBaseColor = '#72B273';
+    traceHighlightColor = '#97C798';
   } else if (palette === 'amber') {
-    traceBaseColor = '#f59e0b';
-    traceHighlightColor = '#fbbf24';
+    traceBaseColor = '#D4501E';
+    traceHighlightColor = '#FA742A';
   }
 
   const numRows = 24;
@@ -160,7 +160,7 @@ export function renderHelicorder() {
     const x = leftGutter + (m / 60) * traceW;
     const isMajor = (m % 10 === 0);
 
-    ctx.strokeStyle = isMajor ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.03)';
+    ctx.strokeStyle = isMajor ? 'rgba(180, 190, 196, 0.14)' : 'rgba(180, 190, 196, 0.05)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(x, 0);
@@ -168,12 +168,12 @@ export function renderHelicorder() {
     ctx.stroke();
 
     if (m % 5 === 0) {
-      ctx.fillStyle = isMajor ? '#94a3b8' : '#475569';
+      ctx.fillStyle = isMajor ? '#B4BEC4' : '#8E99A0';
       ctx.fillText(`${m}`, x, h - 6);
     }
   }
 
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#8E99A0';
   ctx.fillText('Minutes', leftGutter + traceW / 2, h - 6);
 
   // 2. Draw 24 Hourly Rows & Dual Time Axes
@@ -195,21 +195,21 @@ export function renderHelicorder() {
     const localLabel = `${String(localHour).padStart(2, '0')}:00`;
 
     if (r % 2 === 1) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
+      ctx.fillStyle = 'rgba(242, 246, 248, 0.02)';
       ctx.fillRect(leftGutter, rowY, traceW, rowH);
     }
 
     ctx.font = isCurrentHour ? '700 9.5px "JetBrains Mono", monospace' : '9px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
-    ctx.fillStyle = isCurrentHour ? '#00ff88' : isPastHour ? '#cbd5e1' : '#475569';
+    ctx.fillStyle = isCurrentHour ? '#97C798' : isPastHour ? '#B4BEC4' : '#525D64';
     ctx.fillText(utcLabel, leftGutter - 6, centerY + 3);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = isCurrentHour ? '#00ff88' : isPastHour ? '#94a3b8' : '#334155';
+    ctx.fillStyle = isCurrentHour ? '#97C798' : isPastHour ? '#B4BEC4' : '#525D64';
     ctx.fillText(localLabel, leftGutter + traceW + 6, centerY + 3);
 
     // Row baseline axis
-    ctx.strokeStyle = isCurrentHour ? 'rgba(0, 255, 136, 0.3)' : 'rgba(255, 255, 255, 0.06)';
+    ctx.strokeStyle = isCurrentHour ? 'rgba(114, 178, 115, 0.38)' : 'rgba(180, 190, 196, 0.09)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(leftGutter, centerY);
@@ -259,7 +259,7 @@ export function renderHelicorder() {
           const meanT = sumT / nTail;
 
           const tailW = Math.min((nTail / 3600) * traceW, 35);
-          ctx.strokeStyle = '#00ff88';
+          ctx.strokeStyle = '#72B273';
           ctx.lineWidth = 1.4;
           ctx.beginPath();
 
@@ -273,15 +273,15 @@ export function renderHelicorder() {
           ctx.stroke();
         }
 
-        ctx.fillStyle = '#ef4444';
-        ctx.shadowColor = '#ef4444';
+        ctx.fillStyle = '#FA742A';
+        ctx.shadowColor = '#FA742A';
         ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.arc(activeX, centerY, 3.8, 0, 2 * Math.PI);
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+        ctx.strokeStyle = 'rgba(250, 116, 42, 0.45)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(activeX, centerY, 6.5, 0, 2 * Math.PI);
@@ -290,12 +290,12 @@ export function renderHelicorder() {
     }
   }
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
   ctx.lineWidth = 1;
   ctx.strokeRect(leftGutter, 0, traceW, numRows * rowH);
 
   ctx.font = '8.5px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#8E99A0';
   ctx.textAlign = 'left';
   ctx.fillText('UTC', 12, 10);
   ctx.textAlign = 'right';

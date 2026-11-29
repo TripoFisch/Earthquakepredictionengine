@@ -49,21 +49,21 @@ export function createStarburstIcon(mag) {
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" class="historic-starburst-svg">
       <defs>
         <radialGradient id="starGrad-${magId}-${Math.round(half)}" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="25%" stop-color="#fbbf24" />
-          <stop offset="65%" stop-color="#ef4444" />
-          <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.95" />
+          <stop offset="0%" stop-color="#F2F6F8" />
+          <stop offset="25%" stop-color="#FA742A" />
+          <stop offset="65%" stop-color="#D4501E" />
+          <stop offset="100%" stop-color="#A63108" stop-opacity="0.95" />
         </radialGradient>
       </defs>
       <!-- Radiant glow backdrop -->
-      <circle cx="${half}" cy="${half}" r="${half * 0.95}" fill="rgba(245, 158, 11, 0.35)" />
+      <circle cx="${half}" cy="${half}" r="${half * 0.95}" fill="rgba(250, 116, 42, 0.35)" />
       <!-- 12-point radiant starburst -->
       <path d="${generateStarburstPath(half, half, half * 0.95, half * 0.44, 12)}"
             fill="url(#starGrad-${magId}-${Math.round(half)})"
-            stroke="#ffffff"
+            stroke="#F2F6F8"
             stroke-width="1.4" />
-      <circle cx="${half}" cy="${half}" r="${half * 0.36}" fill="#ffffff" stroke="#991b1b" stroke-width="1" />
-      <text x="${half}" y="${half + 3.2}" font-family="'JetBrains Mono', monospace" font-size="${Math.max(7.5, size * 0.23)}px" font-weight="900" fill="#991b1b" text-anchor="middle">M${mag.toFixed(1)}</text>
+      <circle cx="${half}" cy="${half}" r="${half * 0.36}" fill="#F2F6F8" stroke="#A63108" stroke-width="1" />
+      <text x="${half}" y="${half + 3.2}" font-family="'JetBrains Mono', monospace" font-size="${Math.max(7.5, size * 0.23)}px" font-weight="900" fill="#A63108" text-anchor="middle">M${mag.toFixed(1)}</text>
     </svg>
   `;
 
@@ -221,17 +221,17 @@ export function initRadarMap() {
   // Home Station Marker
   const stationIcon = L.divIcon({
     className: 'station-radar-marker',
-    html: '<div style="width:18px;height:18px;background:#00ff88;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 16px #00ff88;cursor:pointer;"></div>',
+    html: '<div style="width:18px;height:18px;background:#72B273;border:2.5px solid #F2F6F8;border-radius:50%;box-shadow:0 0 16px #97C798;cursor:pointer;"></div>',
     iconSize: [18, 18],
     iconAnchor: [9, 9],
   });
   stationMarker = L.marker([stLat, stLon], { icon: stationIcon }).addTo(leafletMap);
   stationMarker.bindPopup(`
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 220px;">
-      <b style="color: #00ff88; font-size: 13px;">🏠 ${stCode} ${stName}</b><br>
+      <b style="color: #244D26; font-size: 13px;">🏠 ${stCode} ${stName}</b><br>
       <b>Coordinates:</b> ${formatCoords(stLat, stLon)}<br>
       <b>Witness Ref:</b> ${st.witness_station || 'BK.BKS'}<br>
-      <span style="color: #38bdf8;">Listening to 700-mile regional seismicity</span>
+      <span style="color: #354047;">Listening to 700-mile regional seismicity</span>
     </div>
   `);
 
@@ -281,17 +281,17 @@ export function initRadarMap() {
     }).addTo(leafletMap);
 
     const popupHtml = `
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; max-width: 290px; color: #f8fafc;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; max-width: 290px; color: #F2F6F8;">
         ${zone.image ? `
           <div style="margin: -8px -8px 8px -8px; overflow: hidden; border-radius: 6px 6px 0 0;">
             <img src="${zone.image}" alt="${zone.name}" style="width: 100%; height: 130px; object-fit: cover; display: block;" />
           </div>
         ` : ''}
         <div style="font-size: 12px; font-weight: 700; color: ${zone.color}; margin-bottom: 2px;">${zone.name}</div>
-        <div style="color: #94a3b8; font-size: 10px; margin-bottom: 6px;">📍 ${zone.location}</div>
-        <div style="margin-bottom: 4px;"><b style="color: #38bdf8;">WHAT IS THERE:</b> ${zone.whatIsThere}</div>
-        <div style="margin-bottom: 6px;"><b style="color: #f59e0b;">WHY IT SWARMS:</b> ${zone.whyItSwarms}</div>
-        <div style="color: ${zone.statusColor || '#10b981'}; font-size: 9.5px; font-weight: 600; background: rgba(255,255,255,0.06); padding: 3px 6px; border-radius: 3px; border: 1px solid ${zone.color}40;">
+        <div style="color: #B4BEC4; font-size: 10px; margin-bottom: 6px;">📍 ${zone.location}</div>
+        <div style="margin-bottom: 4px;"><b style="color: #84BEC4;">WHAT IS THERE:</b> ${zone.whatIsThere}</div>
+        <div style="margin-bottom: 6px;"><b style="color: #FA742A;">WHY IT SWARMS:</b> ${zone.whyItSwarms}</div>
+        <div style="color: ${zone.statusColor || '#97C798'}; font-size: 9.5px; font-weight: 600; background: rgba(242,246,248,0.06); padding: 3px 6px; border-radius: 3px; border: 1px solid ${zone.color}40;">
           ${zone.statusBadge}
         </div>
       </div>
@@ -390,21 +390,21 @@ export function updateRadarMap() {
     else if (mag >= 1.5) radius = 5.5;
     else radius = 3.5;
 
-    // Standardized Geophysical Magnitude Coloring:
-    // 🔵 Sky Blue: Microseism (M < 1.5 - Unfelt / Ambient)
-    // 🟡 Gold/Amber: Minor (M 1.5 - 2.4 - Light motion)
-    // 🟠 Orange: Moderate (M 2.5 - 3.9 - Noticeable shaking)
-    // 🔴 Red: Strong (M >= 4.0 - Significant shaking / Warning)
-    let color = '#38bdf8'; // Blue (<1.5)
+    // Electric Eel Geophysical Magnitude Coloring:
+    // Teal: Microseism (M < 1.5 - Unfelt / Ambient)
+    // Reticle Glow: Minor (M 1.5 - 2.4 - Light motion)
+    // Cadmium Light: Moderate (M 2.5 - 3.9 - Noticeable shaking)
+    // Cadmium Core: Strong (M >= 4.0 - Significant shaking / Warning)
+    let color = '#84BEC4'; // Teal (<1.5)
     let magCategory = 'Microseism (Unfelt)';
     if (mag >= 4.0) {
-      color = '#ef4444'; // Red
+      color = '#D4501E'; // Cadmium Core
       magCategory = 'Strong Quake (Widely Felt)';
     } else if (mag >= 2.5) {
-      color = '#f97316'; // Orange
+      color = '#FA742A'; // Cadmium Light
       magCategory = 'Light Quake (Noticeable)';
     } else if (mag >= 1.5) {
-      color = '#eab308'; // Gold
+      color = '#97C798'; // Reticle Glow
       magCategory = 'Minor Quake (Sensors)';
     }
 
@@ -426,27 +426,27 @@ export function updateRadarMap() {
     const safePlace = String(evt.place || 'Regional Seismic Event').replace(/"/g, '&quot;');
 
     circle.bindPopup(`
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 240px; color: #f8fafc;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px solid #334155; padding-bottom: 4px;">
-          <span style="font-weight: 700; color: ${color}; font-size: 13px;">M ${mag.toFixed(1)} Earthquake</span>
-          <span style="color: #64748b; font-size: 9px;">USGS FEED</span>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 240px; color: #10171A;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px solid #B4BEC4; padding-bottom: 4px;">
+          <span style="font-weight: 700; color: #10171A; font-size: 13px;">M ${mag.toFixed(1)} Earthquake</span>
+          <span style="color: #525D64; font-size: 9px;">USGS FEED</span>
         </div>
-        <div style="font-weight: 600; color: #f8fafc; margin-bottom: 6px;">${evt.place || 'Regional Seismic Event'}</div>
-        <div style="color: #cbd5e1;"><b>Classification:</b> <span style="color: ${color}; font-weight: 600;">${magCategory}</span></div>
-        <div style="color: #cbd5e1;"><b>Distance:</b> ${distStr} from ${stLabel}</div>
-        <div style="color: #cbd5e1;"><b>Depth:</b> ${depthStr}</div>
-        <div style="color: #cbd5e1;"><b>Origin Time:</b> ${timeUtc} UTC</div>
-        <div style="color: #00ff88; margin-top: 4px; font-weight: 600; background: rgba(0,255,136,0.1); padding: 2px 4px; border-radius: 3px;">
+        <div style="font-weight: 600; color: #10171A; margin-bottom: 6px;">${evt.place || 'Regional Seismic Event'}</div>
+        <div style="color: #354047;"><b>Classification:</b> <span style="color: ${mag >= 2.5 ? '#A63108' : '#244D26'}; font-weight: 600;">${magCategory}</span></div>
+        <div style="color: #354047;"><b>Distance:</b> ${distStr} from ${stLabel}</div>
+        <div style="color: #354047;"><b>Depth:</b> ${depthStr}</div>
+        <div style="color: #354047;"><b>Origin Time:</b> ${timeUtc} UTC</div>
+        <div style="color: #244D26; margin-top: 4px; font-weight: 600; background: #DCEBDD; padding: 2px 4px; border-radius: 3px;">
           <b>Elapsed:</b> <span class="live-elapsed" data-time="${evt.time}">${elapsedStr}</span>
         </div>
         ${matchedZone ? `
-          <div style="color: ${matchedZone.color}; margin-top: 5px; font-size: 9.5px; background: rgba(255,255,255,0.06); padding: 4px 6px; border-radius: 3px; border: 1px solid ${matchedZone.color}40;">
+          <div style="color: #354047; margin-top: 5px; font-size: 9.5px; background: #E3E8EB; padding: 4px 6px; border-radius: 3px; border: 1px solid #B4BEC4;">
             <b>${matchedZone.name}:</b> Localized swarm activity (normal background).
           </div>
         ` : ''}
         <div style="margin-top: 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <button type="button" class="btn-quake-replay" data-origin-time="${evt.time}" data-dist-km="${distKmVal.toFixed(2)}" data-mag="${mag.toFixed(2)}" data-place="${safePlace}">🔍 Did My Sensor See This?</button>
-          ${evt.url ? `<a href="${evt.url}" target="_blank" style="color: #38bdf8; text-decoration: underline; font-size: 10px;">USGS ↗</a>` : ''}
+          ${evt.url ? `<a href="${evt.url}" target="_blank" style="color: #244D26; text-decoration: underline; font-size: 10px;">USGS ↗</a>` : ''}
         </div>
       </div>
     `);
@@ -458,7 +458,7 @@ export function updateRadarMap() {
       const pRadiusM = elapsed * 6000;
       const pRing = L.circle([evt.latitude, evt.longitude], {
         radius: pRadiusM,
-        color: '#00d2ff',
+        color: '#84BEC4',
         fill: false,
         weight: 1.5,
         opacity: Math.max(0, 1.0 - elapsed / 90.0),
@@ -468,7 +468,7 @@ export function updateRadarMap() {
       const sRadiusM = elapsed * 3500;
       const sRing = L.circle([evt.latitude, evt.longitude], {
         radius: sRadiusM,
-        color: '#ef4444',
+        color: '#FA742A',
         fill: false,
         weight: 2.0,
         opacity: Math.max(0, 1.0 - elapsed / 90.0),
@@ -495,17 +495,17 @@ export function updateRadarMap() {
       }).addTo(leafletMap);
 
       const popupHtml = `
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 270px; max-width: 320px; color: #f8fafc;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px solid rgba(245, 158, 11, 0.4); padding-bottom: 4px;">
-            <span style="font-weight: 800; color: #fbbf24; font-size: 13px;">⭐ HISTORIC M ${quake.magnitude.toFixed(1)}</span>
-            <span style="color: #ef4444; font-weight: 700; font-size: 10px;">${quake.year}</span>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 270px; max-width: 320px; color: #10171A;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px solid #B4BEC4; padding-bottom: 4px;">
+            <span style="font-weight: 800; color: #A63108; font-size: 13px;">⭐ HISTORIC M ${quake.magnitude.toFixed(1)}</span>
+            <span style="color: #D4501E; font-weight: 700; font-size: 10px;">${quake.year}</span>
           </div>
-          <div style="font-weight: 700; color: #ffffff; font-size: 12px; margin-bottom: 4px;">${quake.name}</div>
-          <div style="color: #cbd5e1; margin-bottom: 2px;">📅 <b>Date & Time:</b> ${quake.date}</div>
-          <div style="color: #38bdf8; margin-bottom: 2px;">⚡ <b>Fault Rupture:</b> ${quake.fault}</div>
-          <div style="color: #cbd5e1; margin-bottom: 2px;">📍 <b>Distance to ${state.station?.station_name || 'Station'}:</b> ${quake.distanceMiles.toFixed(1)} miles</div>
-          <div style="color: #ef4444; margin-bottom: 4px;">💥 <b>Intensity:</b> ${quake.shakingIntensity} (Depth ${quake.depthKm.toFixed(1)} km)</div>
-          <div style="font-size: 10px; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 5px 7px; border-radius: 4px; border-left: 2px solid #fbbf24; margin-top: 4px;">
+          <div style="font-weight: 700; color: #10171A; font-size: 12px; margin-bottom: 4px;">${quake.name}</div>
+          <div style="color: #354047; margin-bottom: 2px;">📅 <b>Date & Time:</b> ${quake.date}</div>
+          <div style="color: #244D26; margin-bottom: 2px;">⚡ <b>Fault Rupture:</b> ${quake.fault}</div>
+          <div style="color: #354047; margin-bottom: 2px;">📍 <b>Distance to ${state.station?.station_name || 'Station'}:</b> ${quake.distanceMiles.toFixed(1)} miles</div>
+          <div style="color: #A63108; margin-bottom: 4px;">💥 <b>Intensity:</b> ${quake.shakingIntensity} (Depth ${quake.depthKm.toFixed(1)} km)</div>
+          <div style="font-size: 10px; color: #354047; background: #E3E8EB; padding: 5px 7px; border-radius: 4px; border-left: 2px solid #D4501E; margin-top: 4px;">
             ${quake.summary}
           </div>
         </div>
@@ -527,7 +527,7 @@ export function updateRadarMap() {
   const maxMagEl = document.getElementById('radarMaxMag');
   if (maxMagEl) {
     maxMagEl.textContent = maxMag > 0 ? `M ${maxMag.toFixed(1)}` : '--';
-    maxMagEl.style.color = maxMag >= 4.0 ? '#ef4444' : maxMag >= 2.5 ? '#f97316' : '#38bdf8';
+    maxMagEl.style.color = maxMag >= 4.0 ? '#D4501E' : maxMag >= 2.5 ? '#FA742A' : '#84BEC4';
   }
 
   const closestEl = document.getElementById('radarClosestQuake');
@@ -543,17 +543,17 @@ export function updateRadarMap() {
     if (totalCount > 350 || maxMag >= 4.5 || closestDist <= 15.0) {
       badgeEl.textContent = '⚡ ANOMALOUS (WEIRD)';
       badgeEl.className = 'radar-status-badge badge-anomalous';
-      alertEl.style.color = '#ef4444';
+      alertEl.style.color = '#FA742A';
       alertEl.textContent = `High seismic energy detected! (${totalCount} events, Max M${maxMag.toFixed(1)})`;
     } else if (totalCount > 250 || maxMag >= 3.5 || closestDist <= 30.0) {
       badgeEl.textContent = '🟡 ELEVATED';
       badgeEl.className = 'radar-status-badge badge-elevated';
-      alertEl.style.color = '#f59e0b';
+      alertEl.style.color = '#FA742A';
       alertEl.textContent = `Elevated regional activity (${totalCount} events in 48h)`;
     } else {
       badgeEl.textContent = '🟢 NORMAL';
       badgeEl.className = 'radar-status-badge badge-normal';
-      alertEl.style.color = '#22c55e';
+      alertEl.style.color = '#97C798';
       alertEl.textContent = `Seismicity within normal California background range (${geysersCount} in The Geysers)`;
     }
   }
@@ -762,12 +762,12 @@ export function renderRadarEventsList(events) {
             <span class="event-mag-tag">⭐ ${evt.year}</span>
           </div>
           <div class="event-info-col">
-            <div class="event-place" title="${placeStr}" style="color: #fbbf24; font-weight: 700;">⭐ ${placeStr}</div>
+            <div class="event-place" title="${placeStr}" style="color: #FA742A; font-weight: 700;">⭐ ${placeStr}</div>
             <div class="event-meta-row">
               <span class="event-dist">📍 ${distMi.toFixed(1)} mi · ${depthStr}</span>
-              <span class="event-time" style="color: #f59e0b;"><b>${evt.year} Epicenter</b></span>
+              <span class="event-time" style="color: #FA742A;"><b>${evt.year} Epicenter</b></span>
             </div>
-            <div class="event-zone-tag" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);">
+            <div class="event-zone-tag" style="background: rgba(250, 116, 42, 0.16); color: #FA742A; border-color: rgba(250, 116, 42, 0.45);">
               ⚡ ${evt.fault ? evt.fault.split('(')[0] : 'Major Fault Rupture'}
             </div>
           </div>
@@ -876,10 +876,10 @@ export function syncRadarStationCenter() {
     stationMarker.setLatLng([stLat, stLon]);
     stationMarker.setPopupContent(`
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; min-width: 220px;">
-        <b style="color: #00ff88; font-size: 13px;">🏠 ${st.station_code} ${st.station_name}</b><br>
+        <b style="color: #244D26; font-size: 13px;">🏠 ${st.station_code} ${st.station_name}</b><br>
         <b>Coordinates:</b> ${formatCoords(stLat, stLon)}<br>
         <b>Witness Ref:</b> ${st.witness_station || 'BK.BKS'}<br>
-        <span style="color: #38bdf8;">Listening to 700-mile regional seismicity</span>
+        <span style="color: #354047;">Listening to 700-mile regional seismicity</span>
       </div>
     `);
   }

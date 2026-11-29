@@ -311,10 +311,10 @@ export function getBandLevel(bandKey, value) {
     return null;
   }
   const v = Number(value);
-  if (v <= th.p25) return { level: 'LIGHT', color: '#38bdf8' };
-  if (v <= th.p75) return { level: 'NORMAL', color: '#00ff88' };
-  if (v <= th.p95) return { level: 'HEAVY', color: '#f59e0b' };
-  return { level: 'EXTREME', color: '#ef4444' };
+  if (v <= th.p25) return { level: 'LIGHT', color: '#354047' };
+  if (v <= th.p75) return { level: 'NORMAL', color: '#244D26' };
+  if (v <= th.p95) return { level: 'HEAVY', color: '#D4501E' };
+  return { level: 'EXTREME', color: '#A63108' };
 }
 
 const highFreqScratch = new Float32Array(128);
@@ -521,7 +521,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
   let primarySource = {
     icon: '🌊',
     label: buoyConfirmedSwell ? 'Pacific Ocean Groundswell' : 'Pacific Ocean Microseism',
-    color: '#38bdf8',
+    color: '#354047',
     confidence: buoyConfirmedSwell ? Math.max(82, intel?.correlation?.match_pct || 88) : 82,
     detail: buoyConfirmedSwell
       ? `Confirmed by NOAA ${buoy.buoy_id}: ${buoy.wvht_m}m (${buoy.wvht_ft ?? (buoy.wvht_m * 3.28084).toFixed(1)}ft) @ ${buoyPeriodS}s ${buoy.mwd_cardinal || ''} (${buoy.wspd_mps ?? '--'} m/s wind).`
@@ -532,7 +532,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '⚡',
       label: 'Seismic P/S Wave Arrival',
-      color: '#ef4444',
+      color: '#A63108',
       confidence: Math.min(98, Math.round(65 + staLtaRatio * 3)),
       detail: `High STA/LTA (${staLtaRatio.toFixed(1)}x) across fault band (1–10 Hz).`,
     };
@@ -540,7 +540,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🏃',
       label: 'Indoor Footstep / Impact',
-      color: '#10b981',
+      color: '#244D26',
       confidence: Math.min(96, Math.round(70 + kurtosis * 2.5)),
       detail: `Sharp impulsive transient (κ=${kurtosis.toFixed(1)}) in 15–24 Hz structural floor band.`,
     };
@@ -549,7 +549,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🏈',
       label: `${liveCalGame.title}${scoreMeta}`,
-      color: '#f43f5e',
+      color: '#D4501E',
       confidence: Math.min(96, Math.round(74 + pStadium * 0.4)),
       detail: `Live Memorial Stadium 2–5 Hz crowd resonance matching scheduled Cal home game.`,
     };
@@ -558,7 +558,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🎸',
       label: `Greek Theatre: ${liveGreekShow.title}`,
-      color: '#c084fc',
+      color: '#3B783D',
       confidence: Math.min(95, Math.round(72 + pConcert * 0.5)),
       detail: `${phaseLabel} · 25–45 Hz acoustic sub-bass coupling from The Greek Theatre.`,
     };
@@ -566,7 +566,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🎸',
       label: 'Sub-Bass Acoustic Coupling',
-      color: '#c084fc',
+      color: '#3B783D',
       confidence: 84,
       detail: `Sustained 25–45 Hz sub-bass resonance without vertical impact spike.`,
     };
@@ -576,7 +576,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: isHeli ? '🚁' : '✈️',
       label: isHeli ? `Low Helicopter Overhead (${altLabel})` : `Low Aircraft Overhead (${altLabel})`,
-      color: '#38bdf8',
+      color: '#354047',
       confidence: isHeli ? 89 : 82,
       detail: `${closestAir.callsign || closestAir.hex_id || 'Aircraft'} (${closestAir.aircraft_type || 'ADS-B'}) at ${Number(closestAir.distance_km || 0).toFixed(1)} km · 10–35 Hz acoustic comb.`,
     };
@@ -587,7 +587,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🚇',
       label: extBart?.tunnel_active ? 'BART Hills Tunnel Transit' : 'Rail / Infrastructure Harmonic',
-      color: '#fbbf24',
+      color: '#D4501E',
       confidence: extBart?.tunnel_active ? 88 : 78,
       detail: `Sustained 4–8 Hz harmonic tremor (κ=${kurtosis.toFixed(1)}) azimuth ~${Math.round(azimuthDeg)}°${bartNote}.`,
     };
@@ -595,7 +595,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🚛',
       label: 'Roadway Vehicle Passby',
-      color: '#f59e0b',
+      color: '#D4501E',
       confidence: Math.min(94, Math.round(65 + (pTraffic / 60) * 25)),
       detail: `8–14 Hz vehicle vibration (${dopplerState}, centroid ${trafficCentroidHz.toFixed(1)} Hz).`,
     };
@@ -603,7 +603,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '🏈',
       label: 'Crowd / Stadium Resonance',
-      color: '#f43f5e',
+      color: '#D4501E',
       confidence: 80,
       detail: `Elevated 2–5 Hz rhythmic ground coupling.`,
     };
@@ -614,7 +614,7 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
     primarySource = {
       icon: '💨',
       label: extWeather && extWeather.regime !== 'CALM' ? `Wind & Canopy Rocking (${extWeather.regime})` : 'Wind & Canopy Rocking',
-      color: '#38bdf8',
+      color: '#354047',
       confidence: extWeather && extWeather.regime !== 'CALM' ? 88 : 79,
       detail: `Long-period 0.1–0.5 Hz atmospheric tilt & tree root sway${wxNote}.`,
     };
@@ -655,35 +655,33 @@ export function computeEnvironmentalForensics(buffers, staLtaRatio = 1.0) {
 }
 
 // ---------------------------------------------------------------------------
-// Precomputed 256-level Inferno/Magma Geophysical Colormap
+// Precomputed 256-level Electric Eel Phosphor-to-Cadmium Thermal Colormap
 // ---------------------------------------------------------------------------
 export const COLOR_LUT_RGBA_32 = new Uint32Array(256);
 export const COLOR_LUT_RGB_STR = new Array(256);
 
+const EE_LUT_STOPS = [
+  [0.00, 16, 23, 26],   // #10171A Obsidian Chassis
+  [0.25, 36, 77, 38],   // #244D26 Cathode Forest
+  [0.48, 86, 158, 86],  // #569E56 Phosphor Gridline
+  [0.68, 151, 199, 152], // #97C798 Reticle Glow
+  [0.86, 250, 116, 42], // #FA742A Cadmium Signal Light
+  [1.00, 242, 246, 248], // #F2F6F8 Polar Cathode
+];
+
 for (let i = 0; i < 256; i++) {
   const t = i / 255.0;
-  let r = 0, g = 0, b = 0;
-
-  if (t < 0.25) {
-    const k = t / 0.25;
-    r = Math.floor(8 + k * 55);
-    g = Math.floor(5 + k * 15);
-    b = Math.floor(20 + k * 95);
-  } else if (t < 0.55) {
-    const k = (t - 0.25) / 0.3;
-    r = Math.floor(63 + k * 135);
-    g = Math.floor(20 + k * 30);
-    b = Math.floor(115 - k * 55);
-  } else if (t < 0.85) {
-    const k = (t - 0.55) / 0.3;
-    r = Math.floor(198 + k * 54);
-    g = Math.floor(50 + k * 135);
-    b = Math.floor(60 - k * 35);
-  } else {
-    const k = (t - 0.85) / 0.15;
-    r = Math.floor(252 + k * 3);
-    g = Math.floor(185 + k * 70);
-    b = Math.floor(25 + k * 215);
+  let r = 16, g = 23, b = 26;
+  for (let s = 0; s < EE_LUT_STOPS.length - 1; s++) {
+    const [t0, r0, g0, b0] = EE_LUT_STOPS[s];
+    const [t1, r1, g1, b1] = EE_LUT_STOPS[s + 1];
+    if (t >= t0 && t <= t1) {
+      const k = (t - t0) / Math.max(t1 - t0, 1e-6);
+      r = Math.floor(r0 + k * (r1 - r0));
+      g = Math.floor(g0 + k * (g1 - g0));
+      b = Math.floor(b0 + k * (b1 - b0));
+      break;
+    }
   }
 
   // Pack as Little-Endian 0xAABBGGRR for direct 32-bit Uint32Array blitting

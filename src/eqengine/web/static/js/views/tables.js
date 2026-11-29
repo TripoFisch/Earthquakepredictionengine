@@ -205,8 +205,8 @@ export function renderMlTable() {
     row.innerHTML = `
       <td><code>${evt.event_id || '--'}</code></td>
       <td>${timeStr}</td>
-      <td><b style="color: #38bdf8;">${evt.label || '--'}</b></td>
-      <td><span class="ch-tag" style="background: rgba(255,255,255,0.1);">${evt.category || '--'}</span></td>
+      <td><b style="color: var(--ee-cathode-forest);">${evt.label || '--'}</b></td>
+      <td><span class="ch-tag" style="background: var(--ee-dolphin-100); color: var(--ee-dolphin-600); border-color: var(--ee-dolphin-300);">${evt.category || '--'}</span></td>
       <td>${evt.duration_sec ? evt.duration_sec + 's' : '--'}</td>
       <td>${feats.pga_resultant_m_s2 !== undefined ? feats.pga_resultant_m_s2.toFixed(5) : '--'}</td>
       <td>${feats.dominant_freq_hz !== undefined ? feats.dominant_freq_hz + ' Hz' : '--'}</td>

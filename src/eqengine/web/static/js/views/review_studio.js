@@ -62,7 +62,7 @@ export function renderReviewCanvas(data) {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#030712';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const channels = ['EHZ', 'ENZ', 'ENN', 'ENE'];
@@ -74,7 +74,7 @@ export function renderReviewCanvas(data) {
     const samples = data.channels[ch] || [];
 
     // Baseline & Divider
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, topY); ctx.lineTo(w, topY);
@@ -83,7 +83,7 @@ export function renderReviewCanvas(data) {
 
     // Channel label
     ctx.font = '10px JetBrains Mono';
-    ctx.fillStyle = CH_COLORS[ch] || '#00ff88';
+    ctx.fillStyle = CH_COLORS[ch] || '#72B273';
     ctx.fillText(ch, 8, topY + 14);
 
     if (samples.length < 2) return;
@@ -101,7 +101,7 @@ export function renderReviewCanvas(data) {
     const maxVal = Math.max(pk * 1.2, 5.0);
 
     // Draw Trace
-    ctx.strokeStyle = CH_COLORS[ch] || '#00ff88';
+    ctx.strokeStyle = CH_COLORS[ch] || '#72B273';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
 
@@ -225,7 +225,7 @@ function renderModalCanvas(canvas, samples, ch) {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#030712';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   if (!samples || samples.length < 2) return;
@@ -241,13 +241,13 @@ function renderModalCanvas(canvas, samples, ch) {
   }
   const maxVal = Math.max(pk * 1.15, 5.0);
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.14)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
   ctx.stroke();
 
-  ctx.strokeStyle = CH_COLORS[ch] || '#00ff88';
+  ctx.strokeStyle = CH_COLORS[ch] || '#72B273';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
 

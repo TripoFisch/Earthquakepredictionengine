@@ -43,10 +43,10 @@ export function renderPhaseNet() {
     ctx.resetTransform();
     ctx.scale(dpr, dpr);
 
-    ctx.fillStyle = '#060913';
+    ctx.fillStyle = '#10171A';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.08)';
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach((pct) => {
       ctx.beginPath();
@@ -92,7 +92,7 @@ export function renderPhaseNet() {
       }
       const maxValAcc = Math.max(pkAcc * 1.25, 2.0);
 
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(132, 190, 196, 0.55)';
       ctx.lineWidth = 1.0;
       ctx.beginPath();
       for (let i = 0; i < nActual; i++) {
@@ -104,7 +104,7 @@ export function renderPhaseNet() {
       ctx.stroke();
     }
 
-    ctx.strokeStyle = '#00ff88';
+    ctx.strokeStyle = '#72B273';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (let i = 0; i < nActual; i++) {
@@ -116,9 +116,9 @@ export function renderPhaseNet() {
     ctx.stroke();
 
     ctx.font = '9.5px JetBrains Mono, monospace';
-    ctx.fillStyle = '#00ff88';
+    ctx.fillStyle = '#72B273';
     ctx.fillText('EHZ (Velocity)', 10, 14);
-    ctx.fillStyle = '#00d2ff';
+    ctx.fillStyle = '#84BEC4';
     ctx.fillText('ENZ (Vert Accel)', Math.min(w - 115, 130), 14);
   }
 
@@ -270,7 +270,7 @@ export function renderPhaseNet() {
     const stepX = w / (count - 1);
 
     const threshY = h - 0.6 * (h - 14) - 7;
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)';
+    ctx.strokeStyle = 'rgba(212, 80, 30, 0.7)';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -280,7 +280,7 @@ export function renderPhaseNet() {
     ctx.setLineDash([]);
 
     ctx.font = '8.5px JetBrains Mono, monospace';
-    ctx.fillStyle = '#ef4444';
+    ctx.fillStyle = '#FA742A';
     ctx.textAlign = 'right';
     ctx.fillText('Pick Threshold (0.60)', w - 8, threshY - 3);
     ctx.textAlign = 'left';
@@ -303,10 +303,10 @@ export function renderPhaseNet() {
     ctx.stroke();
 
     ctx.font = '9.5px JetBrains Mono, monospace';
-    ctx.fillStyle = peakProb >= 0.6 ? '#00ff88' : color;
+    ctx.fillStyle = peakProb >= 0.6 ? '#97C798' : color;
     ctx.fillText(`${labelPrefix} = ${(peakProb * 100).toFixed(1)}% ${peakProb >= 0.6 ? pickLabel : ''}`, 10, 14);
   };
 
-  renderProbCurve(pCanvas, pProbArr, nActual, maxPProb, '#38bdf8', 'rgba(56, 189, 248, 0.15)', 'P(P)', `⚡ P-PICK${pSuffix}`);
-  renderProbCurve(sCanvas, sProbArr, nActual, maxSProb, '#f59e0b', 'rgba(245, 158, 11, 0.15)', 'P(S)', `⚡ S-PICK${sSuffix}`);
+  renderProbCurve(pCanvas, pProbArr, nActual, maxPProb, '#84BEC4', 'rgba(132, 190, 196, 0.18)', 'P(P)', `⚡ P-PICK${pSuffix}`);
+  renderProbCurve(sCanvas, sProbArr, nActual, maxSProb, '#FA742A', 'rgba(250, 116, 42, 0.18)', 'P(S)', `⚡ S-PICK${sSuffix}`);
 }

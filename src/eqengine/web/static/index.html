@@ -122,7 +122,7 @@
         <button class="tab-btn" data-tab="sonification">🔊 Earth Audio</button>
         <button class="tab-btn" data-tab="events">📋 Event Log</button>
         <button class="tab-btn" data-tab="ml">🤖 ML Dataset & Annotations</button>
-        <button class="tab-btn" data-tab="manual" id="tabBtnManual" style="color: #38bdf8; border-left: 1px solid var(--border-subtle);">📖 Field Manual</button>
+        <button class="tab-btn" data-tab="manual" id="tabBtnManual" style="border-left: 1px solid var(--border-subtle);">📖 Field Manual</button>
       </div>
 
       <div class="toolbar-controls">
@@ -182,16 +182,16 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p><b>EHZ:</b> High-sensitivity vertical geophone (ground velocity in counts).<br>
                  <b>ENZ/ENN/ENE:</b> Triaxial strong-motion accelerometers (vertical, N-S, E-W in m/s²).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT IS NORMAL (AMBIENT)</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT IS NORMAL (AMBIENT)</h5>
               <p>Quiet background is a thin line (±20–150 counts, &lt;0.0003 m/s²). Footsteps/stairs cause isolated sharp micro-spikes (&lt;0.4s). Passing trucks cause narrow 8–15 Hz wave trains lasting 5–10s.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
               <p>Begins with a sharp, high-frequency <b>P-wave</b> arrival on EHZ/ENZ, followed seconds later by powerful rolling horizontal <b>S-waves</b> on ENN/ENE (3–5x larger amplitude) that slowly decay over tens of seconds.</p>
             </div>
           </div>
@@ -303,15 +303,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Real-time 128-bin FFT power spectrum from <b>0 Hz (bottom)</b> to <b>50 Hz (top)</b> scrolling over time. Deep Navy = quiet; Yellow/Red = intense seismic energy.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT IS NORMAL (AMBIENT)</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT IS NORMAL (AMBIENT)</h5>
               <p>Quiet ambient background is solid deep navy. Heavy diesel trucks create narrow streaks around 8–14 Hz. Greek Theatre concerts appear as low-bass bands around 25–45 Hz. Cal Stadium crowds create 2–8 Hz acoustic hum.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
               <p>A sudden, blazing <b>vertical wall of yellow/red fire</b> spanning all frequencies (0.5 to 25+ Hz), with intense low-frequency resonance (1–5 Hz) that persists across the waterfall for tens of seconds.</p>
             </div>
           </div>
@@ -350,15 +350,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Traditional seismological 24-hour rotating drum record. Each horizontal row is 1 full UTC hour (60 minutes left-to-right). The bottom row is the current hour with the red live stylus needle.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT IS NORMAL (AMBIENT)</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT IS NORMAL (AMBIENT)</h5>
               <p>Nighttime quiet hours show clean, thin horizontal lines. Daytime human activity shows gentle thickening (1–2 mm). Hours before station startup remain clean blank paper.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
               <p>A dramatic, spindle-shaped packet with large vertical deflections that may cross multiple rows. Local quakes show sharp onset; distant regional quakes show wide, smooth rolling spindles with gold USGS magnitude pins.</p>
             </div>
           </div>
@@ -410,9 +410,9 @@
               <div class="control-item">
                 <label for="heliPaletteSelect">Palette:</label>
                 <select id="heliPaletteSelect" class="hud-select">
-                  <option value="dataview" selected>DataView Blue</option>
-                  <option value="emerald">Obsidian Green</option>
-                  <option value="amber">Alert Amber</option>
+                  <option value="emerald" selected>Phosphor Green</option>
+                  <option value="dataview">Tertiary Teal</option>
+                  <option value="amber">Cadmium Signal</option>
                 </select>
               </div>
             </div>
@@ -436,15 +436,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ LEFT: STA/LTA (INSTANT TRIGGER)</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ LEFT: STA/LTA (INSTANT TRIGGER)</h5>
               <p>Compares fast 0.5s sudden ground velocity against 10s background average. <b>Normal is ~1.0x</b>. Sharp P-waves spike vertically past the <b>6.5x Trigger Threshold</b>.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #00d2ff;">🟢 RIGHT: RSAM (60-MIN HOME ENERGY)</h5>
+              <h5 style="color: var(--ee-oscilloscope-deep);">🟢 RIGHT: RSAM (60-MIN HOME ENERGY)</h5>
               <p><b>Real-Time Seismic Amplitude Measurement:</b> Demeaned RMS ground vibration per minute. <b>Cyan/Green (&lt;2x baseline)</b> = your home's quiet ambient baseline (~20–45 counts). <b>Amber (2–5x)</b> = footsteps, wind, or passing delivery trucks. <b>Red (&gt;5x baseline)</b> = true seismic tremors or earthquakes.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #f59e0b;">🏠 YOUR HOME'S NORMAL BASELINE</h5>
+              <h5 style="color: var(--ee-cadmium-core);">🏠 YOUR HOME'S NORMAL BASELINE</h5>
               <p>Living directly on the Hayward fault zone means your home has natural background hum (wind, doors, HVAC). The engine continuously tracks this dynamic baseline so normal everyday living stays in the green/cyan zone!</p>
             </div>
           </div>
@@ -483,15 +483,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>3D ground particle motion vector trajectory combining North-South, East-West, and Vertical strong-motion accelerometer axes.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT IS NORMAL (AMBIENT)</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT IS NORMAL (AMBIENT)</h5>
               <p>Small random isotropic cluster or jitter centered at (0,0). Local footsteps appear as tiny vertical loops.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WHAT AN EARTHQUAKE LOOKS LIKE</h5>
               <p><b>P-Wave:</b> Elongated linear needle pointing directly along the back-azimuth toward/away from the epicenter. <b>Rayleigh Waves:</b> Retrograde rolling elliptical loop in the vertical plane.</p>
             </div>
           </div>
@@ -525,15 +525,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Real-time early warning trigger log and external USGS earthquake feeds within 500 miles of Berkeley.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WARNING SEVERITIES</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WARNING SEVERITIES</h5>
               <p><b>INFO:</b> Minor micro-trigger or distant event. <b>ADVISORY:</b> Local vibration exceeding STA/LTA 6.5x. <b>WARNING:</b> Potential felt shaking (&gt;M2.5 or PGA &gt;0.02 m/s²). <b>CRITICAL:</b> Severe shaking (&gt;M4.5).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ USGS THEORETICAL ARRIVALS</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ USGS THEORETICAL ARRIVALS</h5>
               <p>Calculates exact P-wave (~6.0 km/s) and S-wave (~3.5 km/s) travel times through California crust to provide countdown seconds before shaking arrives.</p>
             </div>
           </div>
@@ -576,15 +576,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Extracts 4-channel 100 Hz raw waveform tensors (.npz) and computes 3D PGA (m/s²), spectral centroid, dominant frequency, and polarization metrics.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHY WE LABEL LOCAL NOISE</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHY WE LABEL LOCAL NOISE</h5>
               <p>By tagging stairs, jumping, garbage trucks, Cal Stadium games, and Greek Theatre concerts, neural networks on Node 02 learn the exact signature of your home to eliminate false alarms.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ HOW TRAINING WORKS</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ HOW TRAINING WORKS</h5>
               <p>Standardized JSONL catalogs (events.jsonl, annotations.jsonl) and NPZ snippets feed directly into PyTorch CNN/Transformer classifiers on the Ryzen processing node.</p>
             </div>
           </div>
@@ -616,7 +616,7 @@
             <div class="studio-toolbar">
               <div class="toolbar-left">
                 <span class="range-info" id="reviewTimeWindowLabel">Viewing Window: <b>Live Current Buffer</b></span>
-                <span class="range-info" id="reviewCropBadge" style="display: none; color: var(--ch-enz);">Selected Crop: <b id="reviewCropText">--</b></span>
+                <span class="range-info" id="reviewCropBadge" style="display: none; color: var(--ee-cathode-forest);">Selected Crop: <b id="reviewCropText">--</b></span>
               </div>
               <div class="toolbar-right">
                 <label>Window Span:</label>
@@ -803,15 +803,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Geospatial tracking of earthquakes within 700 miles on an interactive map showing Western North American active fault zones (San Andreas, Hayward, Cascadia Megathrust, Wasatch, Walker Lane).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 REAL-TIME PROPAGATION</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 REAL-TIME PROPAGATION</h5>
               <p>When an earthquake occurs, animated wavefront rings expand outward at <b>P-wave speed (6.0 km/s)</b> and <b>S-wave speed (3.5 km/s)</b> directly toward your home station in Berkeley.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WHAT TO LOOK FOR</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WHAT TO LOOK FOR</h5>
               <p>Gold circle = USGS epicenter. Blue circle = P-wave (fast compression). Red circle = S-wave (damaging shear). Station marker shows arrival countdown timer.</p>
             </div>
           </div>
@@ -886,7 +886,7 @@
               </div>
               <div class="radar-hud-card" data-tooltip-title="Nearest Active Fault" data-tooltip="The Hayward Fault Zone runs ~400 m west beneath Strawberry Canyon and Memorial Stadium — capable of M6.8–M7.0 rupture.">
                 <span class="hud-label">NEAREST MAJOR FAULT</span>
-                <span class="hud-val" style="color: #ef4444;">Hayward Fault Trace</span>
+                <span class="hud-val" style="color: #FA742A;">Hayward Fault Trace</span>
                 <span class="hud-sub">~400 meters West</span>
               </div>
               <div class="radar-hud-card" id="radarStatsCard" data-tooltip-title="48-Hr USGS Catalog Feed" data-tooltip="Polled live from USGS FDSN/GeoJSON within 700 miles of Berkeley Hills to correlate wavefront arrivals and local shaking.">
@@ -896,13 +896,13 @@
                   <span class="radar-status-badge badge-normal" id="radarActivityBadge">🟢 NORMAL</span>
                 </div>
                 <div class="radar-hud-breakdown">
-                  <div class="radar-breakdown-item"><span>Max Mag (48h):</span> <b id="radarMaxMag" style="color: #38bdf8;">--</b></div>
-                  <div class="radar-breakdown-item"><span>Closest Quake:</span> <b id="radarClosestQuake" style="color: #00ff88;">--</b></div>
+                  <div class="radar-breakdown-item"><span>Max Mag (48h):</span> <b id="radarMaxMag" style="color: #84BEC4;">--</b></div>
+                  <div class="radar-breakdown-item"><span>Closest Quake:</span> <b id="radarClosestQuake" style="color: #97C798;">--</b></div>
                   <div class="radar-breakdown-divider"></div>
                   <div class="radar-breakdown-item"><span>Normal 48h Rate:</span> <span class="text-muted">80 – 250 events</span></div>
                   <div class="radar-breakdown-item"><span>Normal Mag Range:</span> <span class="text-muted">M 1.0 – M 3.2</span></div>
                 </div>
-                <span class="hud-sub" id="radarWeirdAlert" style="margin-top: 4px; font-size: 10px; color: #22c55e;">
+                <span class="hud-sub" id="radarWeirdAlert" style="margin-top: 4px; font-size: 10px; color: #97C798;">
                   Seismicity within normal California background range
                 </span>
               </div>
@@ -913,10 +913,10 @@
                 
                 <div class="legend-section-title">MAGNITUDE DOTS (SIZED BY ENERGY)</div>
                 <div class="radar-legend-grid">
-                  <div class="legend-row"><span class="legend-dot dot-micro"></span><span><b>Blue:</b> M &lt; 1.5 (Microseisms / Unfelt)</span></div>
-                  <div class="legend-row"><span class="legend-dot dot-minor"></span><span><b>Gold:</b> M 1.5 – 2.4 (Minor / Instrument)</span></div>
-                  <div class="legend-row"><span class="legend-dot dot-light"></span><span><b>Orange:</b> M 2.5 – 3.9 (Noticeable)</span></div>
-                  <div class="legend-row"><span class="legend-dot dot-strong"></span><span><b>Red:</b> M ≥ 4.0 (Strong / Warning)</span></div>
+                  <div class="legend-row"><span class="legend-dot dot-micro"></span><span><b>Teal:</b> M &lt; 1.5 (Microseisms / Unfelt)</span></div>
+                  <div class="legend-row"><span class="legend-dot dot-minor"></span><span><b>Phosphor:</b> M 1.5 – 2.4 (Minor / Instrument)</span></div>
+                  <div class="legend-row"><span class="legend-dot dot-light"></span><span><b>Signal Orange:</b> M 2.5 – 3.9 (Noticeable)</span></div>
+                  <div class="legend-row"><span class="legend-dot dot-strong"></span><span><b>Deep Cadmium:</b> M ≥ 4.0 (Strong / Warning)</span></div>
                 </div>
 
                 <div class="legend-section-title" style="margin-top: 6px;">FAULT LINES & VOLCANIC/GEOTHERMAL ZONES</div>
@@ -944,16 +944,16 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Separates ambient seismic energy into 5 distinct environmental frequency bands to monitor local activity in the Berkeley neighborhood.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 CAL STADIUM & GREEK THEATRE</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 CAL STADIUM & GREEK THEATRE</h5>
               <p><b>Cal Stadium (100 yds):</b> Crowd roar & stomping (2–5 Hz band).<br>
                  <b>Greek Theatre:</b> Concert acoustic sub-bass coupling (25–45 Hz band).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ TRAFFIC & INDOOR ACTIVITY</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ TRAFFIC & INDOOR ACTIVITY</h5>
               <p><b>Trucks / Buses:</b> 8–14 Hz rolling road vibration.<br>
                  <b>Human Footsteps:</b> Rapid vertical micro-transients.<br>
                  <b>Wind:</b> 0.1–0.5 Hz horizontal building sway.</p>
@@ -1077,17 +1077,17 @@
 
           <div class="env-grid">
             <!-- Cal Stadium Card -->
-            <div class="env-card" id="envCardStadium" style="border-top: 3px solid #f43f5e;" data-tooltip-title="Cal Memorial Stadium" data-tooltip="Tracks 2.2–4.5 Hz sustained narrowband crowd &amp; structural footfall resonance (~1.5 km from station along the Hayward fault zone).">
+            <div class="env-card" id="envCardStadium" style="border-top: 3px solid var(--env-stadium);" data-tooltip-title="Cal Memorial Stadium" data-tooltip="Tracks 2.2–4.5 Hz sustained narrowband crowd &amp; structural footfall resonance (~1.5 km from station along the Hayward fault zone).">
               <div class="env-card-header">
                 <span class="env-icon">🏈</span>
                 <div class="env-title-group">
-                  <h4 style="color: #f43f5e;">Cal Memorial Stadium (100 yds)</h4>
+                  <h4 style="color: var(--ee-cadmium-deep);">Cal Memorial Stadium (100 yds)</h4>
                   <span class="env-sub">Game Crowd Roar & Stomping (2–5 Hz)</span>
                 </div>
                 <span class="env-badge" id="envBadgeStadium">QUIET</span>
               </div>
               <div class="env-meter-bar">
-                <div class="env-meter-fill" id="envFillStadium" style="width: 5%; background: #f43f5e;"></div>
+                <div class="env-meter-fill" id="envFillStadium" style="width: 5%; background: var(--env-stadium);"></div>
               </div>
               <div class="env-details">
                 <span>Power: <b id="envValStadium">0.12</b> µm/s</span>
@@ -1096,17 +1096,17 @@
             </div>
 
             <!-- Greek Theatre Card -->
-            <div class="env-card" id="envCardConcert" style="border-top: 3px solid #c084fc;" data-tooltip-title="Greek Theatre Sub-Bass" data-tooltip="Tracks 25–45 Hz acoustic-to-ground coupling from outdoor PA subwoofers at the UC Berkeley Greek Theatre (~800 m away).">
+            <div class="env-card" id="envCardConcert" style="border-top: 3px solid var(--env-concert);" data-tooltip-title="Greek Theatre Sub-Bass" data-tooltip="Tracks 25–45 Hz acoustic-to-ground coupling from outdoor PA subwoofers at the UC Berkeley Greek Theatre (~800 m away).">
               <div class="env-card-header">
                 <span class="env-icon">🎸</span>
                 <div class="env-title-group">
-                  <h4 style="color: #c084fc;">Greek Theatre Concerts</h4>
+                  <h4 style="color: var(--ee-dolphin-600);">Greek Theatre Concerts</h4>
                   <span class="env-sub">Acoustic Sub-Bass Resonance (25–45 Hz)</span>
                 </div>
                 <span class="env-badge" id="envBadgeConcert">IDLE</span>
               </div>
               <div class="env-meter-bar">
-                <div class="env-meter-fill" id="envFillConcert" style="width: 8%; background: #c084fc;"></div>
+                <div class="env-meter-fill" id="envFillConcert" style="width: 8%; background: var(--env-concert);"></div>
               </div>
               <div class="env-details">
                 <span>Sub-Bass: <b id="envValConcert">0.05</b> µm/s</span>
@@ -1115,17 +1115,17 @@
             </div>
 
             <!-- Heavy Traffic Card -->
-            <div class="env-card" id="envCardTraffic" style="border-top: 3px solid #f59e0b;" data-tooltip-title="Heavy Truck, Bus &amp; Roadway" data-tooltip="Tracks 8–14 Hz surface roadbed shear/Rayleigh waves from buses, trucks, and corridor traffic ascending Berkeley Hills.">
+            <div class="env-card" id="envCardTraffic" style="border-top: 3px solid var(--env-traffic);" data-tooltip-title="Heavy Truck, Bus &amp; Roadway" data-tooltip="Tracks 8–14 Hz surface roadbed shear/Rayleigh waves from buses, trucks, and corridor traffic ascending Berkeley Hills.">
               <div class="env-card-header">
                 <span class="env-icon">🚛</span>
                 <div class="env-title-group">
-                  <h4 style="color: #f59e0b;">Heavy Truck & Bus Traffic</h4>
+                  <h4 style="color: var(--ee-cadmium-deep);">Heavy Truck & Bus Traffic</h4>
                   <span class="env-sub">Roadway Acoustic-Ground Waves (8–14 Hz)</span>
                 </div>
                 <span class="env-badge" id="envBadgeTraffic">LIGHT</span>
               </div>
               <div class="env-meter-bar">
-                <div class="env-meter-fill" id="envFillTraffic" style="width: 12%; background: #f59e0b;"></div>
+                <div class="env-meter-fill" id="envFillTraffic" style="width: 12%; background: var(--env-traffic);"></div>
               </div>
               <div class="env-details">
                 <span>Road Power: <b id="envValTraffic">0.25</b> µm/s</span>
@@ -1134,17 +1134,17 @@
             </div>
 
             <!-- Human / Indoor Card -->
-            <div class="env-card" id="envCardHuman" style="border-top: 3px solid #10b981;" data-tooltip-title="Indoor Footsteps &amp; Transients" data-tooltip="Tracks sharp high-kurtosis MEMS acceleration bursts from nearby footsteps, stair impacts, and door slams inside the building.">
+            <div class="env-card" id="envCardHuman" style="border-top: 3px solid var(--env-human);" data-tooltip-title="Indoor Footsteps &amp; Transients" data-tooltip="Tracks sharp high-kurtosis MEMS acceleration bursts from nearby footsteps, stair impacts, and door slams inside the building.">
               <div class="env-card-header">
                 <span class="env-icon">🏃</span>
                 <div class="env-title-group">
-                  <h4 style="color: #10b981;">Indoor Human Activity</h4>
+                  <h4 style="color: var(--ee-cathode-forest);">Indoor Human Activity</h4>
                   <span class="env-sub">Stairs, Floor Impacts & Door Transients</span>
                 </div>
                 <span class="env-badge" id="envBadgeHuman">QUIET</span>
               </div>
               <div class="env-meter-bar">
-                <div class="env-meter-fill" id="envFillHuman" style="width: 15%; background: #10b981;"></div>
+                <div class="env-meter-fill" id="envFillHuman" style="width: 15%; background: var(--env-human);"></div>
               </div>
               <div class="env-details">
                 <span>Impact Level: <b id="envValHuman">0.001</b> m/s²</span>
@@ -1153,17 +1153,17 @@
             </div>
 
             <!-- Wind / Building Sway Card -->
-            <div class="env-card" id="envCardWind" style="border-top: 3px solid #38bdf8;" data-tooltip-title="Wind &amp; Long-Period Tilt" data-tooltip="Tracks 0.1–0.5 Hz quasi-static tilt, structural wind sway, tree-root coupling, and Pacific storm microseisms.">
+            <div class="env-card" id="envCardWind" style="border-top: 3px solid var(--env-wind);" data-tooltip-title="Wind &amp; Long-Period Tilt" data-tooltip="Tracks 0.1–0.5 Hz quasi-static tilt, structural wind sway, tree-root coupling, and Pacific storm microseisms.">
               <div class="env-card-header">
                 <span class="env-icon">💨</span>
                 <div class="env-title-group">
-                  <h4 style="color: #38bdf8;">Wind & Structural Sway</h4>
+                  <h4 style="color: var(--ee-dolphin-600);">Wind & Structural Sway</h4>
                   <span class="env-sub">Long-Period Rocking & Tree Roots (0.1–0.5 Hz)</span>
                 </div>
                 <span class="env-badge" id="envBadgeWind">CALM</span>
               </div>
               <div class="env-meter-bar">
-                <div class="env-meter-fill" id="envFillWind" style="width: 6%; background: #38bdf8;"></div>
+                <div class="env-meter-fill" id="envFillWind" style="width: 6%; background: var(--env-wind);"></div>
               </div>
               <div class="env-details">
                 <span>Tilt Power: <b id="envValWind">0.02</b> µm/s</span>
@@ -1189,8 +1189,8 @@
         <div class="trends-container">
           <div class="trends-toolbar">
             <div>
-              <h3 style="margin:0; font-size:15px; color:#f8fafc;">📈 Berkeley Pulse — Learned Normals &amp; 24h Predictive Models</h3>
-              <span class="meta-value" id="trendsDataSpanMeta" style="font-size:11px; color:#94a3b8;">Loading forensics history...</span>
+              <h3 style="margin:0; font-size:15px; color:var(--text-primary);">📈 Berkeley Pulse — Learned Normals &amp; 24h Predictive Models</h3>
+              <span class="meta-value" id="trendsDataSpanMeta" style="font-size:11px; color:var(--text-muted);">Loading forensics history...</span>
             </div>
             <div class="trends-window-controls">
               <button type="button" class="btn btn-sm btn-secondary trends-window-btn" data-days="1">24H</button>
@@ -1267,7 +1267,7 @@
                   </tr>
                 </thead>
                 <tbody id="trendsThresholdsBody">
-                  <tr><td colspan="6" style="text-align:center;color:#94a3b8;">Loading thresholds...</td></tr>
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Loading thresholds...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1285,15 +1285,15 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Real-time deep learning emulation computing instantaneous P-wave probability P(P) and S-wave probability P(S) curves on incoming waveform streams.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 AUTOMATIC PICKS</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 AUTOMATIC PICKS</h5>
               <p>When P(P) &gt; 0.6, the engine flags a precise P-wave arrival timestamp T_P. When P(S) &gt; 0.6, it records T_S.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ WADATI DISTANCE CALCULATION</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ WADATI DISTANCE CALCULATION</h5>
               <p>Using the arrival time difference (T_S - T_P), the engine derives epicentral distance: Distance ≈ 8.0 × (T_S - T_P) km.</p>
             </div>
           </div>
@@ -1319,7 +1319,7 @@
             </div>
             <div class="stat-card" data-tooltip-title="Single-Station Distance" data-tooltip="Estimated epicentral distance D = Δt × (Vp·Vs)/(Vp - Vs) ≈ 8.4 km/s × (t_S - t_P).">
               <span class="stat-label">EST. EPICENTRAL DISTANCE</span>
-              <span class="stat-num" id="aiEstDist" style="color: #38bdf8;">-- mi</span>
+              <span class="stat-num" id="aiEstDist" style="color: var(--ee-oscilloscope-deep);">-- mi</span>
             </div>
           </div>
           <div class="phasenet-canvas-stack">
@@ -1328,11 +1328,11 @@
               <canvas id="phaseWaveformCanvas" class="phase-canvas"></canvas>
             </div>
             <div class="phase-canvas-card">
-              <span class="phase-label" style="color: #38bdf8;">2. P-Wave Arrival Probability Curve P(P) [0.0 to 1.0]</span>
+              <span class="phase-label" style="color: var(--ee-dolphin-600);">2. P-Wave Arrival Probability Curve P(P) [0.0 to 1.0]</span>
               <canvas id="phasePCanvas" class="phase-canvas"></canvas>
             </div>
             <div class="phase-canvas-card">
-              <span class="phase-label" style="color: #ffaa00;">3. S-Wave Arrival Probability Curve P(S) [0.0 to 1.0]</span>
+              <span class="phase-label" style="color: var(--ee-cadmium-deep);">3. S-Wave Arrival Probability Curve P(S) [0.0 to 1.0]</span>
               <canvas id="phaseSCanvas" class="phase-canvas"></canvas>
             </div>
           </div>
@@ -1353,18 +1353,18 @@
               <p>This is a <b>Power Spectral Density (PSD)</b> chart. It breaks down the total vibration of your sensor into every individual frequency from <b>0.1 Hz (slow 10-second ground swell)</b> up to <b>50 Hz (rapid 50-times-per-second tremors)</b>. The Y-axis measures energy power in decibels (dB).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT THE RED & BLUE LINES MEAN</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT THE RED & BLUE LINES MEAN</h5>
               <p>These are the <b>USGS Peterson Global Noise Benchmarks</b>. The <b>Blue Line (NLNM)</b> is the quietest deep underground mine on Earth; the <b>Red Line (NHNM)</b> is the maximum noise ceiling of busy cities. Being inside the shaded area means your station has healthy, normal background noise.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #38bdf8;">🌊 WHY DOES THE GREEN LINE MOVE?</h5>
+              <h5 style="color: var(--ee-oscilloscope-deep);">🌊 WHY DOES THE GREEN LINE MOVE?</h5>
               <p>The green line is your live sensor! It moves in real-time as the world breathes:<br>
                  • <b>0.1–0.5 Hz (Left):</b> Pacific Ocean surf swell hitting the Northern California coast.<br>
                  • <b>0.5–10 Hz (Middle):</b> Fault zone resonance & earthquake energy.<br>
                  • <b>10–50 Hz (Right):</b> Highway 24 traffic, trucks, and building AC vibrations.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">🚨 WHAT TO WATCH FOR</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">🚨 WHAT TO WATCH FOR</h5>
               <p><b>Normal:</b> Green line rests peacefully inside the corridor.<br>
                  <b>Footstep / Truck:</b> Green line shoots above the Red line only at 15–30 Hz.<br>
                  <b>EARTHQUAKE:</b> The green line surges above the Red line across <b>ALL frequencies simultaneously</b>!</p>
@@ -1389,17 +1389,17 @@
           </div>
           <div class="guide-content">
             <div class="guide-col">
-              <h5 style="color: var(--ch-enz);">ℹ️ WHAT IT MEASURES</h5>
+              <h5 style="color: var(--ee-dolphin-600);">ℹ️ WHAT IT MEASURES</h5>
               <p>Pitch-shifts and time-compresses inaudible infrasound seismic waves (1–10 Hz) into the human audible audio spectrum (50–1000 Hz).</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #22c55e;">🟢 WHAT YOU WILL HEAR</h5>
+              <h5 style="color: var(--ee-cathode-forest);">🟢 WHAT YOU WILL HEAR</h5>
               <p><b>Quiet Ambient:</b> A gentle deep resonant oceanic purr.<br>
                  <b>Heavy Truck:</b> A low roaring growl passing from left to right.<br>
                  <b>Cal Stadium:</b> A vibrating rumble.</p>
             </div>
             <div class="guide-col">
-              <h5 style="color: #ef4444;">⚡ EARTHQUAKE SONIFICATION</h5>
+              <h5 style="color: var(--ee-cadmium-deep);">⚡ EARTHQUAKE SONIFICATION</h5>
               <p>An earthquake sounds like a dramatic acoustic snap (sharp P-wave click) followed by a deep rolling thunderous explosion (S-wave rumble).</p>
             </div>
           </div>
@@ -1433,10 +1433,10 @@
       <!-- 13. Field Manual & Science Guide Tab -->
       <section class="tab-panel" id="tab-manual" style="padding: 0; height: calc(100vh - 120px);">
         <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #0a0e1a; border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--ee-dolphin-100); border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: #00ff88; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace;">📖 OBSERVATORY FIELD MANUAL</span>
-              <span style="font-size: 12px; color: #94a3b8;">What is being shown across 3 progressive layers: <b>Layperson</b> &bull; <b>Science</b> &bull; <b>Raw Math</b></span>
+              <span style="background: var(--ee-trace-tint); border: 1px solid var(--ee-phosphor-gridline); color: var(--ee-cathode-forest); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace;">📖 OBSERVATORY FIELD MANUAL</span>
+              <span style="font-size: 12px; color: var(--text-secondary);">What is being shown across 3 progressive layers: <b>Layperson</b> &bull; <b>Science</b> &bull; <b>Raw Math</b></span>
             </div>
             <div style="display: flex; gap: 8px;">
               <a href="/static/docs/Seismic_Observatory_Field_Manual.pdf" download class="btn btn-sm btn-primary" id="downloadManualPdfBtn">
@@ -1450,7 +1450,7 @@
               </a>
             </div>
           </div>
-          <iframe id="manualIframe" src="/static/manual.html" style="flex: 1; width: 100%; border: none; background: #060913;"></iframe>
+          <iframe id="manualIframe" src="/static/manual.html" style="flex: 1; width: 100%; border: none; background: var(--ee-dolphin-200);"></iframe>
         </div>
       </section>
     </main>
@@ -1557,7 +1557,7 @@
         <div class="modal-header">
           <div>
             <h3 id="replayModalTitle" style="margin:0; font-size:15px;">🔍 Did My Sensor See That Quake?</h3>
-            <div id="replayModalSubtitle" style="font-size:11px; color:#94a3b8; margin-top:2px;">Loading waveform...</div>
+            <div id="replayModalSubtitle" style="font-size:11px; color:var(--ee-dolphin-300); margin-top:2px;">Loading waveform...</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="meta-badge" id="replayVerdictBadge">--</span>

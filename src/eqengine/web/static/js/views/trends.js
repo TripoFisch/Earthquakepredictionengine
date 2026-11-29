@@ -28,7 +28,7 @@ function setupHiDPICanvas(canvas) {
   const ctx = canvas.getContext('2d');
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
-  ctx.fillStyle = '#070b14';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
   return { ctx, w, h };
 }
@@ -165,7 +165,7 @@ function renderTrendsPayload(data) {
   if (tbody) {
     const entries = Object.entries(thMap);
     if (!entries.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94a3b8;">Awaiting logged forensics history...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Awaiting logged forensics history...</td></tr>';
     } else {
       tbody.innerHTML = entries
         .map(([, item]) => {
@@ -177,7 +177,7 @@ function renderTrendsPayload(data) {
               <td><span class="level-pill level-pill-normal">${Number(item.p50 || 0).toFixed(2)} ${u}</span></td>
               <td><span class="level-pill level-pill-heavy">${Number(item.p75 || 0).toFixed(2)} ${u}</span></td>
               <td><span class="level-pill level-pill-extreme">&gt; ${Number(item.p95 || 0).toFixed(2)} ${u}</span></td>
-              <td style="color:#94a3b8;">${item.sample_count || 0}</td>
+              <td style="color:var(--text-muted);">${item.sample_count || 0}</td>
             </tr>
           `;
         })
@@ -209,7 +209,7 @@ function drawOceanCanvas(ocean) {
   const plotH = h - padT - padB;
 
   if (series.length < 2) {
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#B4BEC4';
     ctx.font = '12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Insufficient forensics history points for Buoy vs. Microseism plot.', w / 2, h / 2);
@@ -227,7 +227,7 @@ function drawOceanCanvas(ocean) {
   maxWv *= 1.15;
 
   // Grid
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.10)';
   ctx.lineWidth = 1;
   [0.25, 0.5, 0.75].forEach((f) => {
     const y = padT + plotH * f;
@@ -249,7 +249,7 @@ function drawOceanCanvas(ocean) {
     series.forEach((pt, idx) => {
       const val = getter(pt);
       if (val == null || !Number.isFinite(val)) return;
-      const maxVal = color === '#fbbf24' ? maxWv : maxNm;
+      const maxVal = color === '#FA742A' ? maxWv : maxNm;
       const x = padL + (idx / (series.length - 1)) * plotW;
       const y = padT + plotH - (val / maxVal) * plotH;
       if (!started) {
@@ -272,31 +272,31 @@ function drawOceanCanvas(ocean) {
     ctx.restore();
   };
 
-  drawLine((p) => p.ocean_microseism_nm_s, '#38bdf8', false, 'rgba(56,189,248,0.12)');
-  drawLine((p) => p.predicted_ocean_nm_s, '#00ff88', true, null);
-  drawLine((p) => p.buoy_wvht_m, '#fbbf24', false, null);
+  drawLine((p) => p.ocean_microseism_nm_s, '#84BEC4', false, 'rgba(132, 190, 196, 0.14)');
+  drawLine((p) => p.predicted_ocean_nm_s, '#72B273', true, null);
+  drawLine((p) => p.buoy_wvht_m, '#FA742A', false, null);
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
   ctx.strokeRect(padL, padT, plotW, plotH);
 
   // Legend
   ctx.font = '10px JetBrains Mono, monospace';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#84BEC4';
   ctx.fillText('● RS4D Microseism (nm/s)', padL + 4, 15);
-  ctx.fillStyle = '#00ff88';
+  ctx.fillStyle = '#72B273';
   ctx.fillText('-- Model Predicted', padL + 175, 15);
-  ctx.fillStyle = '#fbbf24';
+  ctx.fillStyle = '#FA742A';
   ctx.fillText('● Buoy 46026 (m)', padL + 305, 15);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.textAlign = 'right';
   ctx.fillText(`${Math.round(maxNm)}`, padL - 5, padT + 9);
   ctx.fillText('0 nm/s', padL - 5, padT + plotH);
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#fbbf24';
+  ctx.fillStyle = '#FA742A';
   ctx.fillText(`${maxWv.toFixed(1)}m`, padL + plotW + 5, padT + 9);
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.fillText(series[0]?.label || '', padL, padT + plotH + 16);
   ctx.textAlign = 'right';
   ctx.fillText(series[series.length - 1]?.label || '', padL + plotW, padT + plotH + 16);
@@ -306,7 +306,7 @@ function drawOceanCanvas(ocean) {
     const idx = Math.min(series.length - 1, Math.max(0, Math.round(((hv.x - padL) / plotW) * (series.length - 1))));
     const pt = series[idx];
     const cx = padL + (idx / (series.length - 1)) * plotW;
-    ctx.strokeStyle = 'rgba(56,189,248,0.6)';
+    ctx.strokeStyle = 'rgba(132, 190, 196, 0.65)';
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.moveTo(cx, padT);
@@ -317,9 +317,9 @@ function drawOceanCanvas(ocean) {
     ctx.font = '10px JetBrains Mono, monospace';
     const tw = ctx.measureText(text).width + 14;
     const bx = Math.min(padL + plotW - tw, Math.max(padL, cx - tw / 2));
-    ctx.fillStyle = 'rgba(10,15,28,0.92)';
+    ctx.fillStyle = 'rgba(16, 23, 26, 0.94)';
     ctx.fillRect(bx, padT + 4, tw, 18);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#F2F6F8';
     ctx.textAlign = 'left';
     ctx.fillText(text, bx + 7, padT + 16);
   }
@@ -342,7 +342,7 @@ function drawCulturalCanvas(cult) {
   const plotH = h - padT - padB;
 
   if (wkday.length !== 24) {
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#B4BEC4';
     ctx.font = '12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Building 24h Weekday vs Weekend Cultural Diurnal Curves...', w / 2, h / 2);
@@ -365,7 +365,7 @@ function drawCulturalCanvas(cult) {
 
   // Plot ±1σ forecast envelope if present
   if (fc.length === 24) {
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+    ctx.fillStyle = 'rgba(114, 178, 115, 0.16)';
     ctx.beginPath();
     fc.forEach((p, idx) => {
       const x = padL + (idx / 23) * plotW;
@@ -398,23 +398,23 @@ function drawCulturalCanvas(cult) {
     ctx.restore();
   };
 
-  drawCurve(wkday, 'cultural_mean', '#f59e0b', false);
-  if (wknd.length === 24) drawCurve(wknd, 'cultural_mean', '#a78bfa', false);
-  if (fc.length === 24) drawCurve(fc, 'predicted_cultural_um_s', '#10b981', true);
+  drawCurve(wkday, 'cultural_mean', '#FA742A', false);
+  if (wknd.length === 24) drawCurve(wknd, 'cultural_mean', '#84BEC4', false);
+  if (fc.length === 24) drawCurve(fc, 'predicted_cultural_um_s', '#72B273', true);
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
   ctx.strokeRect(padL, padT, plotW, plotH);
 
   ctx.font = '10px JetBrains Mono, monospace';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#f59e0b';
+  ctx.fillStyle = '#FA742A';
   ctx.fillText('● Weekday Curve', padL + 4, 15);
-  ctx.fillStyle = '#a78bfa';
+  ctx.fillStyle = '#84BEC4';
   ctx.fillText('● Weekend Curve', padL + 122, 15);
-  ctx.fillStyle = '#10b981';
+  ctx.fillStyle = '#72B273';
   ctx.fillText('-- Next 24h (±1σ)', padL + 242, 15);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.textAlign = 'right';
   ctx.fillText(`${maxY.toFixed(2)} µm/s`, padL - 4, padT + 9);
   ctx.textAlign = 'center';
@@ -430,7 +430,7 @@ function drawCulturalCanvas(cult) {
     const we = wknd[idx] || {};
     const fp = fc[idx] || {};
     const cx = padL + (idx / 23) * plotW;
-    ctx.strokeStyle = 'rgba(245,158,11,0.6)';
+    ctx.strokeStyle = 'rgba(250, 116, 42, 0.65)';
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.moveTo(cx, padT);
@@ -441,9 +441,9 @@ function drawCulturalCanvas(cult) {
     ctx.font = '10px JetBrains Mono, monospace';
     const tw = ctx.measureText(text).width + 14;
     const bx = Math.min(padL + plotW - tw, Math.max(padL, cx - tw / 2));
-    ctx.fillStyle = 'rgba(10,15,28,0.92)';
+    ctx.fillStyle = 'rgba(16, 23, 26, 0.94)';
     ctx.fillRect(bx, padT + 4, tw, 18);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#F2F6F8';
     ctx.textAlign = 'left';
     ctx.fillText(text, bx + 7, padT + 16);
   }
@@ -468,7 +468,7 @@ function drawEventsCanvas(ev) {
   const plotH = h - padT - padB;
 
   if (stadBase.length !== 24 && concBase.length !== 24) {
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#B4BEC4';
     ctx.font = '12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Awaiting Stadium & Concert 24h comparison profiles.', w / 2, h / 2);
@@ -498,24 +498,24 @@ function drawEventsCanvas(ev) {
     ctx.restore();
   };
 
-  plotArr(stadEv, '#fb7185', false);
-  plotArr(stadBase, '#64748b', true);
-  plotArr(concEv, '#c084fc', false);
-  plotArr(concBase, '#475569', true);
+  plotArr(stadEv, '#FA742A', false);
+  plotArr(stadBase, '#8E99A0', true);
+  plotArr(concEv, '#84BEC4', false);
+  plotArr(concBase, '#525D64', true);
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
   ctx.strokeRect(padL, padT, plotW, plotH);
 
   ctx.font = '10px JetBrains Mono, monospace';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#fb7185';
+  ctx.fillStyle = '#FA742A';
   ctx.fillText('● Game Day 2–5 Hz', padL + 4, 15);
-  ctx.fillStyle = '#c084fc';
+  ctx.fillStyle = '#84BEC4';
   ctx.fillText('● Concert Day 25–45 Hz', padL + 132, 15);
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.fillText('-- Non-Event Baseline', padL + 292, 15);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.textAlign = 'right';
   ctx.fillText(`${maxY.toFixed(2)} µm/s`, padL - 4, padT + 9);
   ctx.textAlign = 'center';
@@ -528,7 +528,7 @@ function drawEventsCanvas(ev) {
   if (hv.active && hv.x >= padL && hv.x <= padL + plotW) {
     const idx = Math.min(23, Math.max(0, Math.round(((hv.x - padL) / plotW) * 23)));
     const cx = padL + (idx / 23) * plotW;
-    ctx.strokeStyle = 'rgba(251,113,133,0.6)';
+    ctx.strokeStyle = 'rgba(250, 116, 42, 0.65)';
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.moveTo(cx, padT);
@@ -539,9 +539,9 @@ function drawEventsCanvas(ev) {
     ctx.font = '10px JetBrains Mono, monospace';
     const tw = ctx.measureText(text).width + 14;
     const bx = Math.min(padL + plotW - tw, Math.max(padL, cx - tw / 2));
-    ctx.fillStyle = 'rgba(10,15,28,0.92)';
+    ctx.fillStyle = 'rgba(16, 23, 26, 0.94)';
     ctx.fillRect(bx, padT + 4, tw, 18);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#F2F6F8';
     ctx.textAlign = 'left';
     ctx.fillText(text, bx + 7, padT + 16);
   }

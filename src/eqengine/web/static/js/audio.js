@@ -138,7 +138,7 @@ export function renderSonificationVisualizer() {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#050814';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const ehzBuf = state.buffers.EHZ;
@@ -148,9 +148,9 @@ export function renderSonificationVisualizer() {
     slice.forEach((v) => (mean += v));
     mean /= slice.length;
 
-    ctx.strokeStyle = isSonPlaying ? '#00ff88' : '#334155';
+    ctx.strokeStyle = isSonPlaying ? '#72B273' : '#525D64';
     ctx.lineWidth = isSonPlaying ? 2.5 : 1.5;
-    ctx.shadowColor = isSonPlaying ? '#00ff88' : 'transparent';
+    ctx.shadowColor = isSonPlaying ? '#97C798' : 'transparent';
     ctx.shadowBlur = isSonPlaying ? 10 : 0;
 
     ctx.beginPath();

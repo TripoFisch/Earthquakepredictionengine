@@ -14,10 +14,10 @@ import { filterData, lowerBound, upperBound } from '../dsp.js';
 import { computeMMI } from '../intensity.js';
 
 const CH_COLORS = {
-  EHZ: '#00ff88', // Emerald Green (Velocity Geophone)
-  ENZ: '#00d2ff', // Cyan Blue (Vertical Acceleration)
-  ENN: '#ffaa00', // Amber Orange (North-South Acceleration)
-  ENE: '#d080ff', // Vivid Purple (East-West Acceleration)
+  EHZ: '#72B273', // Calibration Beam Phosphor Green (Velocity Geophone)
+  ENZ: '#84BEC4', // Tertiary Teal (Vertical Acceleration)
+  ENN: '#FA742A', // Cadmium Signal Light (North-South Acceleration)
+  ENE: '#DCEBDD', // Trace Tint (East-West Acceleration)
 };
 
 const COUNTS_TO_ACCEL = 1.9e-6; // m/s² per count for RS4D MEMS accelerometers
@@ -98,12 +98,12 @@ export function renderOscilloscope() {
     const plotH = h - 22;
     const xSpan = w;
 
-    // 1. Clear background
-    ctx.fillStyle = '#0a0e17';
+    // 1. Clear background (Obsidian Chassis)
+    ctx.fillStyle = '#10171A';
     ctx.fillRect(0, 0, w, h);
 
     // 2. Center zero baseline axis
-    ctx.strokeStyle = '#1e293b';
+    ctx.strokeStyle = '#354047';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, plotH / 2);
@@ -123,7 +123,7 @@ export function renderOscilloscope() {
     for (let t = firstSec; t <= endT; t += secStep) {
       const x = ((t - startT) / windowSec) * xSpan;
       if (x >= 0 && x <= xSpan) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = 'rgba(86, 158, 86, 0.14)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -131,7 +131,7 @@ export function renderOscilloscope() {
         ctx.stroke();
 
         if (x >= 38 && x <= xSpan - rightBadgeReserve && x - lastDrawnTickX >= minTickGapPx) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
           ctx.beginPath();
           ctx.moveTo(x, plotH);
           ctx.lineTo(x, plotH + 5);
@@ -142,11 +142,11 @@ export function renderOscilloscope() {
           const relSec = Math.round(t - endT);
           const relLabel = relSec === 0 ? '-10s' : `${relSec}s`;
 
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = '#B4BEC4';
           ctx.fillText(timeLabel, x, plotH + 16);
 
           if (x >= 44) {
-            ctx.fillStyle = '#475569';
+            ctx.fillStyle = '#8E99A0';
             ctx.fillText(relLabel, x, 11);
           }
           lastDrawnTickX = x;
@@ -155,7 +155,7 @@ export function renderOscilloscope() {
     }
 
     // Time Axis bottom line
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.22)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, plotH);
@@ -165,7 +165,7 @@ export function renderOscilloscope() {
     // Rightmost Live Indicator badge on X-axis
     ctx.font = '8px JetBrains Mono, monospace';
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#00ff88';
+    ctx.fillStyle = '#97C798';
     ctx.fillText(w < 420 ? 'LIVE 🔴 (10s)' : 'LIVE 🔴 (10s BUFFER)', w - 6, plotH + 16);
 
     // Buffering HUD overlay
@@ -179,8 +179,8 @@ export function renderOscilloscope() {
       const boxX = (w - boxW) / 2;
       const boxY = (plotH - boxH) / 2;
 
-      ctx.fillStyle = 'rgba(6, 12, 24, 0.88)';
-      ctx.strokeStyle = 'rgba(0, 255, 136, 0.4)';
+      ctx.fillStyle = 'rgba(16, 23, 26, 0.90)';
+      ctx.strokeStyle = '#72B273';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 6);
@@ -188,12 +188,12 @@ export function renderOscilloscope() {
       ctx.stroke();
 
       ctx.font = 'bold 10.5px JetBrains Mono, monospace';
-      ctx.fillStyle = '#00ff88';
+      ctx.fillStyle = '#97C798';
       ctx.textAlign = 'center';
       ctx.fillText(`BUFFERING SEISMIC STREAM (${BUFFER_DELAY_SEC.toFixed(0)}s CUSHION)`, w / 2, boxY + 22);
 
       ctx.font = '9.5px Inter, sans-serif';
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#B4BEC4';
       ctx.fillText(`Jitter cushion for smooth 60 FPS playback: ${remaining.toFixed(1)}s`, w / 2, boxY + 38);
 
       const barW = boxW - 40;
@@ -201,14 +201,14 @@ export function renderOscilloscope() {
       const barX = boxX + 20;
       const barY = boxY + 48;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.fillStyle = 'rgba(242, 246, 248, 0.12)';
       ctx.beginPath();
       ctx.roundRect(barX, barY, barW, barH, 3);
       ctx.fill();
 
       const fillW = Math.max(4, (barW * pct) / 100);
-      ctx.fillStyle = '#00ff88';
-      ctx.shadowColor = '#00ff88';
+      ctx.fillStyle = '#97C798';
+      ctx.shadowColor = '#72B273';
       ctx.shadowBlur = 6;
       ctx.beginPath();
       ctx.roundRect(barX, barY, fillW, barH, 3);
@@ -307,8 +307,8 @@ export function renderOscilloscope() {
       if (mmiEl) {
         const mmiRes = computeMMI(maxAccPga, geophonePgv);
         mmiEl.textContent = `MMI ${mmiRes.roman} · ${mmiRes.label}`;
-        mmiEl.style.color = mmiRes.mmi >= 5.0 ? '#0f172a' : mmiRes.color;
-        mmiEl.style.backgroundColor = mmiRes.mmi >= 5.0 ? mmiRes.color : 'rgba(15, 23, 42, 0.8)';
+        mmiEl.style.color = mmiRes.mmi >= 5.0 ? '#10171A' : mmiRes.color;
+        mmiEl.style.backgroundColor = mmiRes.mmi >= 5.0 ? mmiRes.color : '#10171A';
         mmiEl.style.borderColor = mmiRes.color;
       }
     } else if (ch === 'ENZ' && elements.pgaENZ) {
@@ -321,10 +321,10 @@ export function renderOscilloscope() {
 
     // 4. 4-Minute Dynamic Normal Baseline Corridor (±baselineNormal)
     const normYHeight = Math.min((baselineNormal / maxVal) * (plotH / 2) * 0.75, plotH / 2 - 6);
-    ctx.fillStyle = 'rgba(0, 255, 136, 0.04)';
+    ctx.fillStyle = 'rgba(86, 158, 86, 0.09)';
     ctx.fillRect(0, plotH / 2 - normYHeight, xSpan, normYHeight * 2);
 
-    ctx.strokeStyle = 'rgba(0, 255, 136, 0.2)';
+    ctx.strokeStyle = 'rgba(114, 178, 115, 0.35)';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -337,9 +337,9 @@ export function renderOscilloscope() {
 
     // 5. Continuous Waveform Trace (Pixel-Column Min/Max Envelope for large windows)
     ctx.save();
-    ctx.strokeStyle = CH_COLORS[ch] || '#00ff88';
+    ctx.strokeStyle = CH_COLORS[ch] || '#72B273';
     ctx.lineWidth = 1.6;
-    ctx.shadowColor = CH_COLORS[ch] || '#00ff88';
+    ctx.shadowColor = CH_COLORS[ch] || '#72B273';
     ctx.shadowBlur = 2;
     ctx.beginPath();
 
@@ -396,7 +396,7 @@ export function renderOscilloscope() {
 
     // 6. Baseline Bracket & Y-Axis Scale Indicators
     const bracketX = xSpan - 14;
-    ctx.strokeStyle = devRatio > 3.0 ? '#ef4444' : devRatio > 1.8 ? '#f59e0b' : 'rgba(0, 255, 136, 0.4)';
+    ctx.strokeStyle = devRatio > 3.0 ? '#D4501E' : devRatio > 1.8 ? '#FA742A' : 'rgba(114, 178, 115, 0.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(bracketX, midY - normYHeight);
@@ -408,7 +408,7 @@ export function renderOscilloscope() {
     ctx.stroke();
 
     ctx.font = '8.5px JetBrains Mono, monospace';
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8E99A0';
     ctx.textAlign = 'left';
     ctx.fillText(`+${Math.round(maxVal)}`, 6, 12);
     ctx.fillText(`-${Math.round(maxVal)}`, 6, plotH - 4);

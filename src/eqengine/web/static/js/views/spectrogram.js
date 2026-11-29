@@ -122,7 +122,7 @@ export function renderSpectrogram() {
       ctxW.resetTransform();
       ctxW.scale(dpr, dpr);
 
-      ctxW.fillStyle = '#060913';
+      ctxW.fillStyle = '#10171A';
       ctxW.fillRect(0, 0, wW, wH);
 
       const padL = wW < 450 ? 32 : 40;
@@ -131,7 +131,7 @@ export function renderSpectrogram() {
       const plotH = wH - 18;
       const midY = plotH / 2;
 
-      ctxW.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctxW.strokeStyle = 'rgba(180, 190, 196, 0.14)';
       ctxW.lineWidth = 1;
       ctxW.beginPath();
       ctxW.moveTo(padL, midY);
@@ -151,7 +151,7 @@ export function renderSpectrogram() {
       for (let t = firstSec; t <= endT; t += secStep) {
         const x = padL + ((t - startT) / windowSec) * traceW;
         if (x >= padL && x <= padL + traceW) {
-          ctxW.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+          ctxW.strokeStyle = 'rgba(86, 158, 86, 0.12)';
           ctxW.beginPath();
           ctxW.moveTo(x, 0);
           ctxW.lineTo(x, plotH);
@@ -159,7 +159,7 @@ export function renderSpectrogram() {
         }
       }
 
-      ctxW.strokeStyle = '#00ff88';
+      ctxW.strokeStyle = '#72B273';
       ctxW.lineWidth = 1.5;
       ctxW.beginPath();
 
@@ -203,14 +203,14 @@ export function renderSpectrogram() {
       ctxW.stroke();
 
       ctxW.font = '9px JetBrains Mono, monospace';
-      ctxW.fillStyle = '#94a3b8';
+      ctxW.fillStyle = '#B4BEC4';
       ctxW.textAlign = 'right';
       ctxW.fillText(`+${Math.round(maxAmp)}`, padL - 4, 12);
       ctxW.fillText('0', padL - 4, midY + 3);
       ctxW.fillText(`-${Math.round(maxAmp)}`, padL - 4, plotH - 2);
 
       ctxW.font = '700 10px JetBrains Mono, monospace';
-      ctxW.fillStyle = '#00ff88';
+      ctxW.fillStyle = '#97C798';
       ctxW.textAlign = 'left';
       ctxW.fillText('EHZ (Ground Velocity)', padL + 6, 14);
     }
@@ -237,7 +237,7 @@ export function renderSpectrogram() {
   ctxS.resetTransform();
   ctxS.scale(dpr, dpr);
 
-  ctxS.fillStyle = '#060913';
+  ctxS.fillStyle = '#10171A';
   ctxS.fillRect(0, 0, sW, sH);
 
   const padL = sW < 450 ? 32 : 40;
@@ -314,7 +314,7 @@ export function renderSpectrogram() {
     const yRatio = freq / 50.0;
     const y = Math.round(padT + plotH - yRatio * plotH);
 
-    ctxS.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctxS.strokeStyle = 'rgba(180, 190, 196, 0.14)';
     ctxS.lineWidth = 1;
     ctxS.setLineDash([2, 4]);
     ctxS.beginPath();
@@ -322,7 +322,7 @@ export function renderSpectrogram() {
     ctxS.lineTo(padL + plotW, y);
     ctxS.stroke();
 
-    ctxS.fillStyle = '#94a3b8';
+    ctxS.fillStyle = '#B4BEC4';
     ctxS.fillText(`${freq}Hz`, padL - 4, y + 3);
   });
   ctxS.setLineDash([]);
@@ -336,14 +336,14 @@ export function renderSpectrogram() {
   for (let t = firstSec; t <= endT; t += secStep) {
     const x = padL + ((t - startT) / windowSec) * plotW;
     if (x >= padL && x <= padL + plotW) {
-      ctxS.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctxS.strokeStyle = 'rgba(180, 190, 196, 0.10)';
       ctxS.beginPath();
       ctxS.moveTo(x, padT);
       ctxS.lineTo(x, padT + plotH);
       ctxS.stroke();
 
       if (x - lastLabelX >= minLabelSpacing && x <= padL + plotW - 24) {
-        ctxS.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctxS.strokeStyle = 'rgba(180, 190, 196, 0.28)';
         ctxS.beginPath();
         ctxS.moveTo(x, padT + plotH);
         ctxS.lineTo(x, padT + plotH + 5);
@@ -351,14 +351,14 @@ export function renderSpectrogram() {
 
         const d = new Date(t * 1000);
         const timeStr = d.toISOString().substring(11, 19);
-        ctxS.fillStyle = '#94a3b8';
+        ctxS.fillStyle = '#B4BEC4';
         ctxS.fillText(timeStr, x, padT + plotH + 16);
         lastLabelX = x;
       }
     }
   }
 
-  ctxS.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+  ctxS.strokeStyle = 'rgba(180, 190, 196, 0.2)';
   ctxS.lineWidth = 1;
   ctxS.strokeRect(padL, padT, plotW, plotH);
 
@@ -381,14 +381,14 @@ export function renderSpectrogram() {
     const pillW = Math.min(plotW - 16, ctxS.measureText(airLabel).width + 20);
     const pillX = padL + plotW - pillW - 8;
     const pillY = padT + 8;
-    ctxS.fillStyle = 'rgba(8, 22, 40, 0.86)';
-    ctxS.strokeStyle = closestAir.is_helicopter ? '#fbbf24' : '#38bdf8';
+    ctxS.fillStyle = 'rgba(16, 23, 26, 0.90)';
+    ctxS.strokeStyle = closestAir.is_helicopter ? '#FA742A' : '#84BEC4';
     ctxS.lineWidth = 1.2;
     ctxS.beginPath();
     ctxS.roundRect(pillX, pillY, pillW, 22, 5);
     ctxS.fill();
     ctxS.stroke();
-    ctxS.fillStyle = closestAir.is_helicopter ? '#fde68a' : '#bae6fd';
+    ctxS.fillStyle = closestAir.is_helicopter ? '#FA742A' : '#84BEC4';
     ctxS.textAlign = 'left';
     ctxS.fillText(airLabel, pillX + 10, pillY + 14.5);
     ctxS.restore();
@@ -418,7 +418,7 @@ export function renderSpectrogram() {
     const timeStr = new Date(hoverTime * 1000).toISOString().substring(11, 21);
     const bandDesc = classifyFrequencyBand(hoverFreq);
 
-    ctxS.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+    ctxS.strokeStyle = 'rgba(132, 190, 196, 0.75)';
     ctxS.lineWidth = 1;
     ctxS.setLineDash([3, 3]);
     ctxS.beginPath();
@@ -437,8 +437,8 @@ export function renderSpectrogram() {
     const boxX = hoverState.x + 12 + boxW > padL + plotW ? Math.max(padL + 4, hoverState.x - boxW - 12) : hoverState.x + 12;
     const boxY = hoverState.y - boxH - 10 < padT ? hoverState.y + 10 : hoverState.y - boxH - 10;
 
-    ctxS.fillStyle = 'rgba(10, 15, 28, 0.92)';
-    ctxS.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctxS.fillStyle = 'rgba(16, 23, 26, 0.94)';
+    ctxS.strokeStyle = 'rgba(132, 190, 196, 0.65)';
     ctxS.lineWidth = 1;
     ctxS.beginPath();
     ctxS.roundRect(boxX, boxY, boxW, boxH, 5);
@@ -446,9 +446,9 @@ export function renderSpectrogram() {
     ctxS.stroke();
 
     ctxS.textAlign = 'left';
-    ctxS.fillStyle = '#f8fafc';
+    ctxS.fillStyle = '#F2F6F8';
     ctxS.fillText(line1, boxX + 9, boxY + 15);
-    ctxS.fillStyle = '#38bdf8';
+    ctxS.fillStyle = '#84BEC4';
     ctxS.font = '500 9.5px Inter, sans-serif';
     ctxS.fillText(line2, boxX + 9, boxY + 29);
   }

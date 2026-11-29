@@ -327,7 +327,7 @@ function renderQuietHuntChart(qh) {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#060913';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const series = qh.hourly_profile;
@@ -348,10 +348,10 @@ function renderQuietHuntChart(qh) {
   ctx.font = '700 8px "JetBrains Mono", monospace';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.fillText('24H CULTURAL NOISE PROFILE (PST)', padL, 3);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#00ff88';
+  ctx.fillStyle = '#97C798';
   ctx.fillText('QUIET', w - padR, 3);
 
   series.forEach((item, idx) => {
@@ -365,20 +365,20 @@ function renderQuietHuntChart(qh) {
     const isNow = item.hour === curHour;
 
     if (isQuiet) {
-      ctx.fillStyle = isObs ? 'rgba(0, 255, 136, 0.85)' : 'rgba(0, 255, 136, 0.42)';
+      ctx.fillStyle = isObs ? 'rgba(114, 178, 115, 0.88)' : 'rgba(86, 158, 86, 0.45)';
     } else {
-      ctx.fillStyle = isObs ? 'rgba(148, 163, 184, 0.72)' : 'rgba(71, 85, 105, 0.35)';
+      ctx.fillStyle = isObs ? 'rgba(142, 153, 160, 0.72)' : 'rgba(82, 93, 100, 0.42)';
     }
     ctx.fillRect(x, y, barW, barH);
 
     if (isNow) {
-      ctx.strokeStyle = '#00d2ff';
+      ctx.strokeStyle = '#84BEC4';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x - 0.5, y - 0.5, barW + 1, barH + 1);
     }
 
     if (idx % 6 === 0 || idx === 23) {
-      ctx.fillStyle = isNow ? '#00d2ff' : '#64748b';
+      ctx.fillStyle = isNow ? '#84BEC4' : '#8E99A0';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.font = '8px "JetBrains Mono", monospace';
@@ -452,33 +452,33 @@ export function renderUrbanProfiler() {
   }
 
   updateCard('Stadium', pStadium, 50, [
-    { minPct: 0, badge: 'QUIET', desc: 'Baseline / Empty Field', color: '#64748b' },
-    { minPct: 30, badge: 'ACTIVITY', desc: 'Practice / Crowd Noise', color: '#fb7185' },
-    { minPct: 65, badge: 'ROARING', desc: 'Game Touchdown / Surge', color: '#f43f5e' },
+    { minPct: 0, badge: 'QUIET', desc: 'Baseline / Empty Field', color: '#525D64' },
+    { minPct: 30, badge: 'ACTIVITY', desc: 'Practice / Crowd Noise', color: '#D4501E' },
+    { minPct: 65, badge: 'ROARING', desc: 'Game Touchdown / Surge', color: '#A63108' },
   ]);
 
   updateCard('Concert', pConcert, 35, [
-    { minPct: 0, badge: 'IDLE', desc: 'No Live Audio', color: '#64748b' },
-    { minPct: 35, badge: 'SOUNDCHECK', desc: 'Sub-Bass Resonance', color: '#c084fc' },
-    { minPct: 70, badge: 'LIVE CONCERT', desc: 'Heavy Bass Acoustic Coupling', color: '#e879f9' },
+    { minPct: 0, badge: 'IDLE', desc: 'No Live Audio', color: '#525D64' },
+    { minPct: 35, badge: 'SOUNDCHECK', desc: 'Sub-Bass Resonance', color: '#3B783D' },
+    { minPct: 70, badge: 'LIVE CONCERT', desc: 'Heavy Bass Acoustic Coupling', color: '#244D26' },
   ]);
 
   updateCard('Traffic', pTraffic, 45, [
-    { minPct: 0, badge: 'LIGHT', desc: 'Normal Residential', color: '#64748b' },
-    { minPct: 40, badge: 'MODERATE', desc: 'Bus / Delivery Truck', color: '#fbbf24' },
-    { minPct: 75, badge: 'HEAVY', desc: 'Highway 24 Traffic Surge', color: '#f59e0b' },
+    { minPct: 0, badge: 'LIGHT', desc: 'Normal Residential', color: '#525D64' },
+    { minPct: 40, badge: 'MODERATE', desc: 'Bus / Delivery Truck', color: '#D4501E' },
+    { minPct: 75, badge: 'HEAVY', desc: 'Highway 24 Traffic Surge', color: '#A63108' },
   ]);
 
   updateCard('Human', pHuman, 40, [
-    { minPct: 0, badge: 'QUIET', desc: 'Idle / Still', color: '#64748b' },
-    { minPct: 35, badge: 'MOTION', desc: 'Footsteps / Floor Impacts', color: '#34d399' },
-    { minPct: 70, badge: 'TRANSIENT', desc: 'Door Slam / Stair Impact', color: '#10b981' },
+    { minPct: 0, badge: 'QUIET', desc: 'Idle / Still', color: '#525D64' },
+    { minPct: 35, badge: 'MOTION', desc: 'Footsteps / Floor Impacts', color: '#3B783D' },
+    { minPct: 70, badge: 'TRANSIENT', desc: 'Door Slam / Stair Impact', color: '#244D26' },
   ]);
 
   updateCard('Wind', pWind, 30, [
-    { minPct: 0, badge: 'CALM', desc: 'Light Breeze (<5 mph)', color: '#64748b' },
-    { minPct: 40, badge: 'BREEZY', desc: 'Canopy & Tree Sway', color: '#60a5fa' },
-    { minPct: 75, badge: 'GUSTING', desc: 'High Wind / Ridge Gusts', color: '#38bdf8' },
+    { minPct: 0, badge: 'CALM', desc: 'Light Breeze (<5 mph)', color: '#525D64' },
+    { minPct: 40, badge: 'BREEZY', desc: 'Canopy & Tree Sway', color: '#354047' },
+    { minPct: 75, badge: 'GUSTING', desc: 'High Wind / Ridge Gusts', color: '#244D26' },
   ]);
 
   // -------------------------------------------------------------------------
@@ -518,7 +518,7 @@ export function renderUrbanProfiler() {
         const dt = Math.abs(forensics.ocean.swellPeriodSec - refPeriod);
         matchPct = Math.max(0, Math.min(100, Math.round(100.0 * Math.exp(-((dt / 3.5) ** 2)))));
       }
-      const matchColor = matchPct >= 70 ? '#00ff88' : matchPct >= 40 ? '#00d2ff' : '#f59e0b';
+      const matchColor = matchPct >= 70 ? '#244D26' : matchPct >= 40 ? '#3B783D' : '#D4501E';
       if (buoyBadgeEl) {
         buoyBadgeEl.textContent = `${buoy.buoy_id} · ${matchPct}% 2f`;
         buoyBadgeEl.style.color = matchColor;
@@ -546,10 +546,10 @@ export function renderUrbanProfiler() {
     dopplerEl.textContent = forensics.traffic.dopplerState;
     dopplerEl.style.color =
       forensics.traffic.dopplerState.includes('Approaching')
-        ? '#f59e0b'
+        ? '#A63108'
         : forensics.traffic.dopplerState.includes('Receding')
-          ? '#38bdf8'
-          : '#94a3b8';
+          ? '#3B783D'
+          : '#525D64';
   }
   if (dopplerMetaEl) {
     const railNote = forensics.traffic.railLikely ? ' · 🚇 4–8 Hz Rail Harmonic' : '';
@@ -618,16 +618,16 @@ export function renderUrbanProfiler() {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#060913';
+  ctx.fillStyle = '#10171A';
   ctx.fillRect(0, 0, w, h);
 
   const compact = w < 640;
   const bands = [
-    { key: 'stadium', color: '#f43f5e', icon: '🏈', label: compact ? 'Stadium 2–5Hz' : 'Cal Stadium (2–5 Hz)' },
-    { key: 'concert', color: '#c084fc', icon: '🎸', label: compact ? 'Sub-Bass 25–45Hz' : 'Greek Theatre (25–45 Hz)' },
-    { key: 'traffic', color: '#f59e0b', icon: '🚛', label: compact ? 'Traffic 8–14Hz' : 'Roadway Traffic (8–14 Hz)' },
-    { key: 'steps', color: '#10b981', icon: '🏃', label: compact ? 'Impacts 15–24Hz' : 'Indoor Impacts (15–24 Hz)' },
-    { key: 'wind', color: '#38bdf8', icon: '💨', label: compact ? 'Wind 0.1–0.5Hz' : 'Wind / Sway (0.1–0.5 Hz)' },
+    { key: 'stadium', color: '#FA742A', icon: '🏈', label: compact ? 'Stadium 2–5Hz' : 'Cal Stadium (2–5 Hz)' },
+    { key: 'concert', color: '#DCEBDD', icon: '🎸', label: compact ? 'Sub-Bass 25–45Hz' : 'Greek Theatre (25–45 Hz)' },
+    { key: 'traffic', color: '#D4501E', icon: '🚛', label: compact ? 'Traffic 8–14Hz' : 'Roadway Traffic (8–14 Hz)' },
+    { key: 'steps', color: '#72B273', icon: '🏃', label: compact ? 'Impacts 15–24Hz' : 'Indoor Impacts (15–24 Hz)' },
+    { key: 'wind', color: '#84BEC4', icon: '💨', label: compact ? 'Wind 0.1–0.5Hz' : 'Wind / Sway (0.1–0.5 Hz)' },
   ];
 
   // Layout wrapping legend pills FIRST so padT adapts dynamically
@@ -674,21 +674,21 @@ export function renderUrbanProfiler() {
     const val = (displayMax * g) / gridSteps;
     const y = padT + pH - (g / gridSteps) * pH;
 
-    ctx.strokeStyle = g === 0 ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = g === 0 ? 'rgba(180, 190, 196, 0.20)' : 'rgba(180, 190, 196, 0.08)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(padL, y);
     ctx.lineTo(padL + pW, y);
     ctx.stroke();
 
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8E99A0';
     ctx.fillText((val * 0.05).toFixed(1), padL - 6, y);
   }
 
   ctx.save();
   ctx.translate(12, padT + pH / 2);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#B4BEC4';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('Energy (µm/s)', 0, 0);
@@ -710,12 +710,12 @@ export function renderUrbanProfiler() {
   }
   timeLabels.forEach((tl) => {
     const x = padL + tl.ratio * pW;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.strokeStyle = 'rgba(180, 190, 196, 0.16)';
     ctx.beginPath();
     ctx.moveTo(x, padT + pH);
     ctx.lineTo(x, padT + pH + 4);
     ctx.stroke();
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#8E99A0';
     ctx.fillText(tl.label, x, padT + pH + 6);
   });
 
@@ -750,7 +750,7 @@ export function renderUrbanProfiler() {
       ctx.beginPath();
       ctx.arc(lastX, lastY, 3.8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#F2F6F8';
       ctx.lineWidth = 1.2;
       ctx.stroke();
     });
@@ -761,7 +761,7 @@ export function renderUrbanProfiler() {
   ctx.textBaseline = 'middle';
   pillLayout.forEach(({ band: b, text, x, row, w: pillW }) => {
     const pillY = 6 + row * (pillH + 4);
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillStyle = 'rgba(53, 64, 71, 0.85)';
     ctx.beginPath();
     ctx.roundRect(x, pillY, pillW, pillH, 4);
     ctx.fill();
@@ -779,7 +779,7 @@ export function renderUrbanProfiler() {
     ctx.fillText(text, x + 14, pillY + pillH / 2 + 0.5);
   });
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+  ctx.strokeStyle = 'rgba(180, 190, 196, 0.2)';
   ctx.lineWidth = 1;
   ctx.strokeRect(padL, padT, pW, pH);
 
@@ -796,7 +796,7 @@ export function renderUrbanProfiler() {
     const item = urbanHistory[idx];
     const x = padL + (idx / Math.max(n - 1, 1)) * pW;
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+    ctx.strokeStyle = 'rgba(132, 190, 196, 0.65)';
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -817,8 +817,8 @@ export function renderUrbanProfiler() {
     const boxX = x + 10 + boxW > padL + pW ? Math.max(padL + 4, x - boxW - 10) : x + 10;
     const boxY = padT + 8;
 
-    ctx.fillStyle = 'rgba(10, 15, 28, 0.92)';
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+    ctx.fillStyle = 'rgba(16, 23, 26, 0.94)';
+    ctx.strokeStyle = 'rgba(132, 190, 196, 0.55)';
     ctx.beginPath();
     ctx.roundRect(boxX, boxY, boxW, boxH, 5);
     ctx.fill();
@@ -826,9 +826,9 @@ export function renderUrbanProfiler() {
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#84BEC4';
     ctx.fillText(lines[0], boxX + 8, boxY + 6);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#F2F6F8';
     ctx.fillText(lines[1], boxX + 8, boxY + 21);
     ctx.fillText(lines[2], boxX + 8, boxY + 35);
   }
